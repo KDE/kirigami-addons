@@ -132,25 +132,30 @@ T.ItemDelegate {
     }
 
     background: Rectangle {
+        id: backgroundRect
+
+        // Reuse the theme of the label instead of creating another one
+        readonly property QtObject theme: (root.contentItem?.labelItem ?? backgroundRect).Kirigami.Theme
+
         radius: Kirigami.Units.cornerRadius
 
         color: if (root.highlighted || root.down || root.visualFocus) {
-            const highlight = Kirigami.ColorUtils.tintWithAlpha(Kirigami.Theme.backgroundColor, Kirigami.Theme.highlightColor, 0.3);
+            const highlight = Kirigami.ColorUtils.tintWithAlpha(backgroundRect.theme.backgroundColor, backgroundRect.theme.highlightColor, 0.3);
             if (root.hovered || root.dropAreaHovered) {
-                return Kirigami.ColorUtils.tintWithAlpha(Kirigami.Theme.backgroundColor, Kirigami.Theme.highlightColor, 0.5);
+                return Kirigami.ColorUtils.tintWithAlpha(backgroundRect.theme.backgroundColor, backgroundRect.theme.highlightColor, 0.5);
             } else if (highlight.valid) {
                 return highlight;
             } else {
                 return 'transparent';
             }
         } else if (root.hovered || root.dropAreaHovered) {
-            return Kirigami.ColorUtils.tintWithAlpha(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.10)
+            return Kirigami.ColorUtils.tintWithAlpha(backgroundRect.theme.backgroundColor, backgroundRect.theme.textColor, 0.10)
         } else {
             return 'transparent'
         }
 
         border {
-            color: Kirigami.Theme.highlightColor
+            color: backgroundRect.theme.highlightColor
             width: root.visualFocus || root.activeFocus ? 1 : 0
         }
     }

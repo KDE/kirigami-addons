@@ -76,17 +76,22 @@ T.ItemDelegate {
     }
 
     background: Rectangle {
+        id: backgroundRect
+
+        // Reuse the theme of the label instead of creating another one
+        readonly property QtObject theme: (root.contentItem?.labelItem ?? backgroundRect).Kirigami.Theme
+
         color: if (root.highlighted || root.checked || (root.down && !root.checked) || root.visualFocus) {
-            const highlight = Kirigami.ColorUtils.tintWithAlpha(Kirigami.Theme.backgroundColor, Kirigami.Theme.highlightColor, 0.3);
+            const highlight = Kirigami.ColorUtils.tintWithAlpha(backgroundRect.theme.backgroundColor, backgroundRect.theme.highlightColor, 0.3);
             if (root.hovered) {
-                return Kirigami.ColorUtils.tintWithAlpha(Kirigami.Theme.backgroundColor, Kirigami.Theme.highlightColor, 0.5)
+                return Kirigami.ColorUtils.tintWithAlpha(backgroundRect.theme.backgroundColor, backgroundRect.theme.highlightColor, 0.5)
             } else if (highlight.valid) {
                 return highlight
             } else {
                 return 'transparent';
             }
         } else if (root.hovered) {
-            return Kirigami.ColorUtils.tintWithAlpha(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.10)
+            return Kirigami.ColorUtils.tintWithAlpha(backgroundRect.theme.backgroundColor, backgroundRect.theme.textColor, 0.10)
         } else {
             return 'transparent'
         }
@@ -103,7 +108,7 @@ T.ItemDelegate {
 
             width: 4
             visible: root.unread
-            color: parent.Kirigami.Theme.highlightColor
+            color: backgroundRect.theme.highlightColor
         }
 
         Kirigami.Separator {
