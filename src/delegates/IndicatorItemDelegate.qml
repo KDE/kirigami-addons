@@ -103,7 +103,7 @@ T.ItemDelegate {
 
             width: 4
             visible: root.unread
-            color: Kirigami.Theme.highlightColor
+            color: parent.Kirigami.Theme.highlightColor
         }
 
         Kirigami.Separator {
