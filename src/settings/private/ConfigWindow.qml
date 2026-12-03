@@ -85,15 +85,31 @@ Kirigami.ApplicationWindow {
 
                 visible: !Kirigami.Settings.isMobile
 
-                Kirigami.SearchField {
+                QQC2.SearchField {
                     id: searchField
-                    autoAccept: false
+                    live: false
                     onAccepted: configurationSearch.acceptFirstResult()
+                    onClearButtonPressed: configurationSearch.acceptFirstResult()
                     Keys.onDownPressed: listview.focusResult(0)
                     anchors {
                         verticalCenter: parent.verticalCenter
                         left: parent.left
                         right: parent.right
+                    }
+
+                    Binding {
+                        target: searchField.contentItem
+                        property: "placeholderText"
+                        value: I18n.i18nc("@label:textbox", "Search…")
+                    }
+
+                    Shortcut {
+                        sequences: [StandardKey.Find]
+                        enabled: searchField.visible && searchField.enabled
+                        onActivated: {
+                            searchField.forceActiveFocus(Qt.ShortcutFocusReason);
+                            (searchField.contentItem as TextInput).selectAll();
+                        }
                     }
                 }
             }

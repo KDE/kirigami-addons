@@ -71,13 +71,28 @@ FormCard.FormCardPage {
             topPadding: Kirigami.Units.smallSpacing
             bottomPadding: Kirigami.Units.smallSpacing
 
-            contentItem: Kirigami.SearchField {
+            contentItem: Controls.SearchField {
                 id: searchField
                 Layout.fillWidth: true
-                autoAccept: false
-                background: null
+                live: false
                 onAccepted: configurationSearch.acceptFirstResult()
+                onClearButtonPressed: configurationSearch.acceptFirstResult()
                 Keys.onDownPressed: nextItemInFocusChain(true)?.forceActiveFocus(Qt.TabFocusReason)
+
+                Binding {
+                    target: searchField.contentItem
+                    property: "placeholderText"
+                    value: I18n.i18nc("@label:textbox", "Search…")
+                }
+
+                Shortcut {
+                    sequences: [StandardKey.Find]
+                    enabled: searchField.visible && searchField.enabled
+                    onActivated: {
+                        searchField.forceActiveFocus(Qt.ShortcutFocusReason);
+                        (searchField.contentItem as TextInput).selectAll();
+                    }
+                }
             }
         }
     }

@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: %{CURRENT_YEAR} %{AUTHOR} <%{EMAIL}>
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
+import QtQml
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
@@ -58,7 +59,21 @@ Kirigami.OverlayDrawer {
             topPadding: Kirigami.Units.smallSpacing
             bottomPadding: Kirigami.Units.smallSpacing
 
-            contentItem: Kirigami.SearchField {
+            contentItem: QQC2.SearchField {
+                id: searchField
+
+                Binding {
+                    target: searchField.contentItem
+                    property: "placeholderText"
+                    value: KI18n.i18nc("@label:textbox", "Search…")
+                }
+
+                Shortcut {
+                    sequences: [StandardKey.Find]
+                    enabled: searchField.visible && searchField.enabled
+                    onActivated: searchDialog.open()
+                }
+
                 TapHandler {
                     onTapped: {
                         searchDialog.open();
@@ -66,7 +81,7 @@ Kirigami.OverlayDrawer {
                     acceptedButtons: Qt.RightButton | Qt.LeftButton
                 }
                 Keys.onPressed: (event) => {
-                    if (event.key !== Qt.Key_Tab || event.key !== Qt.Key_Backtab) {
+                    if (event.key !== Qt.Key_Tab && event.key !== Qt.Key_Backtab) {
                         searchDialog.open();
                         searchDialog.text = text;
                     }

@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2024 Carl Schwan <carlschwan@kde.org>
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
+import QtQml
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
@@ -20,9 +21,25 @@ Kirigami.ScrollablePage {
     title: I18n.i18nc("@title:window", "Shortcuts")
 
     actions: Kirigami.Action {
-        displayComponent: Kirigami.SearchField {
-            placeholderText: I18n.i18nc("@label:textbox", "Filter…")
-            onTextChanged: searchFilterProxyModel.setFilterFixedString(text);
+        displayComponent: QQC2.SearchField {
+            id: searchField
+
+            onTextChanged: searchFilterProxyModel.setFilterFixedString(searchField.text)
+
+            Binding {
+                target: searchField.contentItem
+                property: "placeholderText"
+                value: I18n.i18nc("@label:textbox", "Filter…")
+            }
+
+            Shortcut {
+                sequences: [StandardKey.Find]
+                enabled: searchField.visible && searchField.enabled
+                onActivated: {
+                    searchField.forceActiveFocus(Qt.ShortcutFocusReason);
+                    (searchField.contentItem as TextInput).selectAll();
+                }
+            }
         }
     }
 
