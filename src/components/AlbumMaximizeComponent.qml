@@ -284,9 +284,9 @@ AbstractMaximizeComponent {
 
     footer: QQC2.Control {
         visible: root.showCaption && view.currentItem.caption && !root.hideCaption
-        leftPadding: root.parent.SafeArea.margins.left
-        rightPadding: root.parent.SafeArea.margins.right
-        bottomPadding: root.parent.SafeArea.margins.bottom
+        leftPadding: root.parent?.SafeArea.margins.left ?? 0
+        rightPadding: root.parent?.SafeArea.margins.right ?? 0
+        bottomPadding: root.parent?.SafeArea.margins.bottom ?? 0
         contentItem: QQC2.ScrollView {
             anchors.fill: parent
             QQC2.ScrollBar.vertical.policy: QQC2.ScrollBar.AlwaysOn
@@ -324,8 +324,8 @@ AbstractMaximizeComponent {
 
     parent: QQC2.Overlay.overlay
     closePolicy: QQC2.Popup.CloseOnEscape
-    width: parent.width
-    height: parent.height
+    width: parent?.width ?? 0
+    height: parent?.height ?? 0
     modal: true
     padding: 0
     background: Item {}

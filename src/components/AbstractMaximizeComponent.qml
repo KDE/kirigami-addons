@@ -73,8 +73,8 @@ QQC2.Popup {
 
     parent: QQC2.Overlay.overlay
     closePolicy: QQC2.Popup.CloseOnEscape
-    width: parent.width
-    height: parent.height
+    width: parent?.width ?? 0
+    height: parent?.height ?? 0
     modal: true
     padding: 0
     background: Item {}
@@ -89,9 +89,9 @@ QQC2.Popup {
         QQC2.Control {
             Layout.fillWidth: true
             padding: Kirigami.Units.mediumSpacing
-            topPadding: padding + root.parent.SafeArea.margins.top
-            leftPadding: padding + root.parent.SafeArea.margins.left
-            rightPadding: padding + root.parent.SafeArea.margins.right
+            topPadding: padding + (root.parent?.SafeArea.margins.top ?? 0)
+            leftPadding: padding + (root.parent?.SafeArea.margins.left ?? 0)
+            rightPadding: padding + (root.parent?.SafeArea.margins.right ?? 0)
             bottomPadding: padding
             contentItem: RowLayout {
                 spacing: Kirigami.Units.largeSpacing
