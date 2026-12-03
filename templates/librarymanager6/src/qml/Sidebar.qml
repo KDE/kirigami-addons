@@ -68,12 +68,6 @@ Kirigami.OverlayDrawer {
                     value: KI18n.i18nc("@label:textbox", "Search…")
                 }
 
-                Shortcut {
-                    sequences: [StandardKey.Find]
-                    enabled: searchField.visible && searchField.enabled
-                    onActivated: searchDialog.open()
-                }
-
                 TapHandler {
                     onTapped: {
                         searchDialog.open();

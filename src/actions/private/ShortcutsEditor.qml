@@ -31,15 +31,6 @@ Kirigami.ScrollablePage {
                 property: "placeholderText"
                 value: I18n.i18nc("@label:textbox", "Filter…")
             }
-
-            Shortcut {
-                sequences: [StandardKey.Find]
-                enabled: searchField.visible && searchField.enabled
-                onActivated: {
-                    searchField.forceActiveFocus(Qt.ShortcutFocusReason);
-                    (searchField.contentItem as TextInput).selectAll();
-                }
-            }
         }
     }
 
