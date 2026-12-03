@@ -66,6 +66,9 @@ Item {
     /*! \internal \brief The minimum space between the header and either side of the container. */
     property real _horizontalInset: 0
 
+    /*! \internal \brief The horizontal margin of the header contents. */
+    readonly property real _horizontalMargin: Math.max(root._horizontalInset, root.cardWidthRestricted ? Math.round((root.width - root.maximumWidth) / 2) : 0)
+
     Kirigami.Theme.colorSet: Kirigami.Theme.View
     Kirigami.Theme.inherit: false
 
@@ -81,8 +84,8 @@ Item {
 
         anchors {
             fill: parent
-            leftMargin: Math.max(root._horizontalInset, root.cardWidthRestricted ? Math.round((root.width - root.maximumWidth) / 2) : 0)
-            rightMargin: Math.max(root._horizontalInset, root.cardWidthRestricted ? Math.round((root.width - root.maximumWidth) / 2) : 0)
+            leftMargin: root._horizontalMargin
+            rightMargin: root._horizontalMargin
         }
 
         QQC2.Label {

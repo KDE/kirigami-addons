@@ -149,8 +149,14 @@ QtObject {
 
     readonly property Component highlightComponent: Component {
         Rectangle {
+            id: highlight
+
             objectName: "settingsSearchHighlight"
-            anchors.fill: parent
+            anchors {
+                fill: highlight.parent
+                leftMargin: (highlight.parent as FormTemplates.FormHeader)?._horizontalMargin ?? 0
+                rightMargin: highlight.anchors.leftMargin
+            }
             z: 1
             color: "transparent"
             radius: Kirigami.Units.cornerRadius
