@@ -3,7 +3,7 @@
 
 cmake_minimum_required(VERSION 3.29)
 
-project(kirigami-addons VERSION 1.16.1)
+project(kirigami-addons VERSION 1.16.2)
 
 include(FeatureSummary)
 
