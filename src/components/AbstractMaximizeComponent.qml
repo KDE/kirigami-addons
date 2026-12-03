@@ -71,7 +71,7 @@ QQC2.Popup {
      */
     property Item footer
 
-    parent: QQC2.Overlay.overlay
+    parent: QQC2.Overlay.overlay ?? applicationWindow().overlay
     closePolicy: QQC2.Popup.CloseOnEscape
     width: parent?.width ?? 0
     height: parent?.height ?? 0
