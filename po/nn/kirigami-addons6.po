@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kirigami-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-26 01:02+0000\n"
+"POT-Creation-Date: 2026-12-04 00:59+0000\n"
 "PO-Revision-Date: 2026-11-15 09:25+0100\n"
 "Last-Translator: Karl Ove Hufthammer <karl@huftis.org>\n"
 "Language-Team: Norwegian Nynorsk <l10n-no@nuug.no>\n"
@@ -165,38 +165,38 @@ msgctxt "@info:placeholder"
 msgid "No results found"
 msgstr "Fann ingen treff"
 
-#: actions/private/ShortcutsEditor.qml:20 actions/StatefulWindow.qml:104
+#: actions/private/ShortcutsEditor.qml:21 actions/StatefulWindow.qml:104
 #, kde-format
 msgctxt "@title:window"
 msgid "Shortcuts"
 msgstr "Snarvegar"
 
-#: actions/private/ShortcutsEditor.qml:24
+#: actions/private/ShortcutsEditor.qml:32
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Filter…"
 msgstr "Filtrer …"
 
-#: actions/private/ShortcutsEditor.qml:70
+#: actions/private/ShortcutsEditor.qml:78
 #, kde-format
 msgctxt "@title:window"
 msgid "Shortcut: %1"
 msgstr "Snøggtast: %1"
 
-#: actions/private/ShortcutsEditor.qml:90
+#: actions/private/ShortcutsEditor.qml:98
 #, kde-format
 msgctxt "@label"
 msgid "Shortcut:"
 msgstr "Snøggtast:"
 
-#: actions/private/ShortcutsEditor.qml:145
-#: actions/private/ShortcutsEditor.qml:173
+#: actions/private/ShortcutsEditor.qml:153
+#: actions/private/ShortcutsEditor.qml:181
 #, kde-format
 msgctxt "@label"
 msgid "Alternative:"
 msgstr "Alternativ:"
 
-#: actions/private/ShortcutsEditor.qml:211
+#: actions/private/ShortcutsEditor.qml:219
 #, kde-format
 msgctxt "Placeholder message"
 msgid "No shortcuts found"
@@ -913,15 +913,24 @@ msgctxt "@title"
 msgid "Settings"
 msgstr "Innstillingar"
 
-#: settings/private/ConfigMobilePage.qml:168
-#: settings/private/ConfigWindow.qml:161
+#: settings/private/ConfigMobilePage.qml:85
+#: settings/private/ConfigWindow.qml:103
+#, fuzzy, kde-format
+#| msgctxt "@info:placeholder"
+#| msgid "Searching…"
+msgctxt "@label:textbox"
+msgid "Search…"
+msgstr "Søkjer …"
+
+#: settings/private/ConfigMobilePage.qml:174
+#: settings/private/ConfigWindow.qml:168
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Searching…"
 msgstr "Søkjer …"
 
-#: settings/private/ConfigMobilePage.qml:169
-#: settings/private/ConfigWindow.qml:162
+#: settings/private/ConfigMobilePage.qml:175
+#: settings/private/ConfigWindow.qml:169
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No matching settings"
