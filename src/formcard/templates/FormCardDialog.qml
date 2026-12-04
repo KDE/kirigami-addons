@@ -144,6 +144,30 @@ QQC2.Dialog {
             clip: true
             QQC2.ScrollBar.horizontal.policy: QQC2.ScrollBar.AlwaysOff
 
+            Connections {
+                target: scrollView.Window.window
+
+                function onActiveFocusItemChanged(): void {
+                    const item = target.activeFocusItem;
+                    let ancestor = item?.parent;
+                    while (ancestor && ancestor !== columnLayout) {
+                        ancestor = ancestor.parent;
+                    }
+                    if (!ancestor) {
+                        return;
+                    }
+
+                    const flickable = scrollView.contentItem;
+                    const top = item.mapToItem(flickable, 0, 0).y;
+                    const bottom = top + item.height;
+                    if (top < 0 || item.height > flickable.height) {
+                        flickable.contentY += top;
+                    } else if (bottom > flickable.height) {
+                        flickable.contentY += bottom - flickable.height;
+                    }
+                }
+            }
+
             // Single child of the ScrollView, so it still computes the content size.
             Item {
                 implicitWidth: columnLayout.implicitWidth
