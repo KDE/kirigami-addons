@@ -490,6 +490,8 @@ AbstractFormDelegate {
             QQC2.ComboBox {
                 id: combobox
                 focusPolicy: controlRoot.displayMode === FormComboBoxDelegate.ComboBox ? Qt.StrongFocus : Qt.NoFocus
+                Accessible.name: controlRoot.text
+                Accessible.description: controlRoot.description
                 model: controlRoot.model
                 visible: controlRoot.displayMode == FormComboBoxDelegate.ComboBox
                 delegate: controlRoot.comboBoxDelegate
