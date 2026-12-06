@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kirigami-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-04 00:59+0000\n"
-"PO-Revision-Date: 2026-11-07 05:10+0100\n"
+"PO-Revision-Date: 2026-12-05 06:14+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -530,7 +530,7 @@ msgstr "Homepage"
 #: formcard/AboutKDEPage.qml:98
 #, kde-format
 msgid "Report bugs"
-msgstr "შეცდომის პატაკი"
+msgstr "მოგვწერეთ შეცდომების შესახებ"
 
 #: formcard/AboutKDEPage.qml:107
 #, kde-format
@@ -560,7 +560,7 @@ msgstr ""
 #: formcard/AboutKDEPage.qml:116
 #, kde-format
 msgid "Report a bug"
-msgstr "შეცდომის პატაკი"
+msgstr "შეტყობინება შეცდომის შესახებ"
 
 #: formcard/AboutKDEPage.qml:121
 #, kde-format
@@ -658,7 +658,7 @@ msgstr[1] "ლიცენზიები"
 #: formcard/AboutPage.qml:278
 #, kde-format
 msgid "Report a Bug"
-msgstr "შეცდომის პატაკი"
+msgstr "შეცდომის ანგარიში"
 
 #: formcard/AboutPage.qml:291
 #, kde-format
@@ -917,9 +917,7 @@ msgstr "მორგება"
 
 #: settings/private/ConfigMobilePage.qml:85
 #: settings/private/ConfigWindow.qml:103
-#, fuzzy, kde-format
-#| msgctxt "@info:placeholder"
-#| msgid "Searching…"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Search…"
 msgstr "ძებნა…"
