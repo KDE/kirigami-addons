@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kirigami-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-04 00:59+0000\n"
-"PO-Revision-Date: 2026-10-11 20:41+0300\n"
+"PO-Revision-Date: 2026-11-24 23:42+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
 "Language: fi\n"
@@ -119,9 +119,8 @@ msgid ""
 "some applications use.\n"
 "Do you really want to use it as a global shortcut as well?"
 msgstr ""
-"Näppäinyhdistelmä %1 on jo käytössä joidenkin sovellusten vakiotoiminnolle "
-"”%2”.\n"
-"Haluatko varmasti asettaa näppäinyhdistelmän myös yleispikanäppäimeksi?"
+"Näppäinyhdistelmää %1 käyttää jo joidenkin sovellusten vakiotoiminto ”%2”.\n"
+"Haluatko varmasti asettaa näppäinyhdistelmän yleispikanäppäimeksikin?"
 
 #: actions/private/KeySequenceItem.qml:131
 #, kde-format
@@ -679,7 +678,7 @@ msgstr "Lähdekoodi"
 #, kde-format
 msgctxt "@title:group"
 msgid "Releases"
-msgstr ""
+msgstr "Julkaisut"
 
 #: formcard/AboutPage.qml:377 formcard/private/AboutReleaseDialog.qml:71
 #, kde-format
@@ -690,7 +689,7 @@ msgstr "Lisätietoa"
 #, kde-format
 msgctxt "@action:button"
 msgid "Show previous releases"
-msgstr ""
+msgstr "Näytä aiemmat julkaisut"
 
 #: formcard/AboutPage.qml:393
 #, kde-format
@@ -735,17 +734,16 @@ msgid "Send an email to %1"
 msgstr "Lähetä sähköpostia: %1"
 
 #: formcard/AboutPage.qml:575 formcard/AboutPage.qml:636
-#, fuzzy, kde-format
-#| msgid "Visit %1's KDE Store page"
+#, kde-format
 msgctxt "@action:button"
 msgid "Visit %1's website"
-msgstr "Käy KDE Storen %1 -sivulla"
+msgstr "Käy sivustolla %1"
 
 #: formcard/AboutPage.qml:623
 #, kde-format
 msgctxt "@action:button"
 msgid "Show license for %1"
-msgstr ""
+msgstr "Näytä lisenssi kohteelle %1"
 
 #: formcard/android/FormColorDelegate.qml:43 formcard/FormColorDelegate.qml:53
 #, kde-format
@@ -928,14 +926,14 @@ msgstr ""
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Searching…"
-msgstr ""
+msgstr "Etsitään…"
 
 #: settings/private/ConfigMobilePage.qml:175
 #: settings/private/ConfigWindow.qml:169
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No matching settings"
-msgstr ""
+msgstr "Ei täsmääviä asetuksia"
 
 #: settings/private/SonnetConfigPage.qml:40
 #, kde-format
@@ -1039,19 +1037,19 @@ msgstr "Pikanäppäimet"
 #, kde-format
 msgctxt "@info:search keyword"
 msgid "Hotkey"
-msgstr ""
+msgstr "Pikanäppäin"
 
 #: settings/ShortcutsConfigurationModule.qml:33
 #, kde-format
 msgctxt "@info:search keyword"
 msgid "Key binding"
-msgstr ""
+msgstr "Näppäinkytkös"
 
 #: settings/ShortcutsConfigurationModule.qml:34
 #, kde-format
 msgctxt "@info:search keyword"
 msgid "Accelerator"
-msgstr ""
+msgstr "Pikanäppäin"
 
 #: settings/SpellcheckingConfigurationModule.qml:16
 #, kde-format
