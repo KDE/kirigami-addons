@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kirigami-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-04 00:59+0000\n"
-"PO-Revision-Date: 2026-11-07 23:31+0200\n"
+"PO-Revision-Date: 2026-12-06 13:51+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -919,9 +919,7 @@ msgstr "Настройки"
 
 #: settings/private/ConfigMobilePage.qml:85
 #: settings/private/ConfigWindow.qml:103
-#, fuzzy, kde-format
-#| msgctxt "@info:placeholder"
-#| msgid "Searching…"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Search…"
 msgstr "Търсене…"
