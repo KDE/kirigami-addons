@@ -72,12 +72,14 @@ QQC2.Menu {
             }
 
             Component.onDestruction: {
-                if (isSubMenu) {
-                    root.removeMenu(item);
-                } else {
-                    root.removeItem(item);
+                if (root && item) {
+                    if (isSubMenu) {
+                        root.removeMenu(item);
+                    } else {
+                        root.removeItem(item);
+                    }
                 }
-                item.destroy();
+                item?.destroy();
             }
         }
     }

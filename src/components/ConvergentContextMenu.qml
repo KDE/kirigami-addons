@@ -178,13 +178,7 @@ Item {
     property bool opened
 
     /*! \internal */
-    property KirigamiComponents.BottomDrawer _mobileMenuItem: null
-
-    /*! \internal */
-    property QQC2.Dialog _dialogMenuItem: null
-
-    /*! \internal */
-    property P.ActionsMenu _desktopMenuItem: null
+    property T.Popup _popup: null
 
     /*!
        \brief The presentation used to display the context menu.
@@ -209,19 +203,7 @@ Item {
        Close the currently open context menu.
      */
     function close(): void {
-        if (_mobileMenuItem) {
-            _mobileMenuItem.close();
-            return;
-        }
-
-        if (_dialogMenuItem) {
-            _dialogMenuItem.close();
-            return;
-        }
-
-        if (_desktopMenuItem) {
-            _desktopMenuItem.close();
-        }
+        root._popup?.close();
     }
 
     /*!
@@ -235,50 +217,81 @@ Item {
        ContextMenu should open. This argument is used only in ContextMenu mode.
      */
     function popup(parent = null, position = null): void {
-        if (displayMode === ConvergentContextMenu.BottomDrawer) {
-            if (parent) {
-                root._mobileMenuItem = mobileMenu.createObject(parent);
-                root._mobileMenuItem.open();
-            } else {
-                root._mobileMenuItem = mobileMenu.createObject(root);
-                root._mobileMenuItem.open();
-            }
-        } else if (displayMode === ConvergentContextMenu.Dialog) {
-            if (parent) {
-                root._dialogMenuItem = dialogMenu.createObject(parent);
-                root._dialogMenuItem.open();
-            } else {
-                root._dialogMenuItem = dialogMenu.createObject(root);
-                root._dialogMenuItem.open();
-            }
-        } else if (displayMode === ConvergentContextMenu.ContextMenu) {
-            if (position && parent) {
-                root._desktopMenuItem = desktopMenu.createObject(parent);
-                root._desktopMenuItem.popup(position);
-            } else if (parent) {
-                root._desktopMenuItem = desktopMenu.createObject(parent);
-                root._desktopMenuItem.popup();
-            } else {
-                root._desktopMenuItem = desktopMenu.createObject(root);
-                root._desktopMenuItem.popup();
-            }
+        if (root._popup) {
+            return;
         }
-        root.opened = true;
+
+        let component;
+        switch (root.displayMode) {
+        case ConvergentContextMenu.BottomDrawer:
+            component = mobileMenu;
+            break;
+        case ConvergentContextMenu.Dialog:
+            component = dialogMenu;
+            break;
+        case ConvergentContextMenu.ContextMenu:
+            component = desktopMenu;
+            break;
+        default:
+            return;
+        }
+
+        const popup = component.createObject(parent ?? root) as T.Popup;
+        if (!popup) {
+            return;
+        }
+
+        root._popup = popup;
+        const menu = popup as T.Menu;
+        if (menu) {
+            if (parent && position) {
+                menu.popup(position);
+            } else {
+                menu.popup();
+            }
+        } else {
+            popup.open();
+        }
+        if (root._popup === popup) {
+            root.opened = true;
+        }
+    }
+
+    /*! \internal */
+    function _finishPopup(popup: T.Popup): void {
+        if (root._popup && root._popup !== popup) {
+            return;
+        }
+        if (!root._popup && !root.opened) {
+            return;
+        }
+
+        root._popup = null;
+        root.opened = false;
+        root.closed();
+    }
+
+    /*! \internal */
+    readonly property Connections _popupConnection: Connections {
+        target: root._popup
+
+        function onClosed(): void {
+            const popup = root._popup;
+            popup.destroy();
+            root._finishPopup(popup);
+        }
     }
 
     Component {
         id: desktopMenu
 
         P.ActionsMenu {
+            id: menu
+
             actions: root.actions
             submenuComponent: P.ActionsMenu { visible: false }
             modal: true
-            onClosed: {
-                root.opened = false;
-                root.closed();
-                destroy();
-                root._desktopMenuItem = null;
-            }
+            Component.onDestruction: root?._finishPopup(menu)
         }
     }
 
@@ -290,12 +303,7 @@ Item {
 
             modal: true
 
-            onClosed: {
-                root.opened = false;
-                root.closed();
-                destroy();
-                root._mobileMenuItem = null;
-            }
+            Component.onDestruction: root?._finishPopup(drawer)
 
             headerContentItem: ColumnLayout {
                 children: if (stackViewMenu.depth > 1) {
@@ -368,12 +376,7 @@ Item {
 
             modal: true
 
-            onClosed: {
-                root.opened = false;
-                root.closed();
-                destroy();
-                root._dialogMenuItem = null;
-            }
+            Component.onDestruction: root?._finishPopup(menuDialog)
 
             header: RowLayout {
                 spacing: Kirigami.Units.smallSpacing
