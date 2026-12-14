@@ -36,16 +36,14 @@ RowLayout {
         }
     }
 
-    T2.Button {
-        id: controlRoot
-        Layout.preferredWidth: contentItem.pixelMetric("treeviewindentation")
+    Item {
+        Layout.preferredWidth: styleitem.pixelMetric("treeviewindentation")
         Layout.fillHeight: true
-        enabled: root.kDescendantExpandable
-        onClicked: {
-            root.model.toggleChildren(root.parentDelegate.index)
-        }
-        contentItem: StylePrivate.StyleItem {
+
+        // Only the expander is disabled on leaves. Keep the same palette for all branch lines.
+        StylePrivate.StyleItem {
             id: styleitem
+            anchors.fill: parent
             control: controlRoot
             hover: controlRoot.hovered
             elementType: "itembranchindicator"
@@ -56,6 +54,11 @@ RowLayout {
                 "hasSibling": root.kDescendantHasSiblings[root.kDescendantHasSiblings.length - 1]
             }
         }
-        background: null
+        T2.Button {
+            id: controlRoot
+            anchors.fill: parent
+            enabled: root.kDescendantExpandable
+            onClicked: root.model.toggleChildren(root.parentDelegate.index)
+        }
     }
 }
