@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kirigami-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 00:59+0000\n"
+"POT-Creation-Date: 2026-12-14 01:06+0000\n"
 "PO-Revision-Date: 2025-08-21 10:33+0300\n"
 "Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
@@ -769,7 +769,7 @@ msgctxt "Accessible description"
 msgid "Current color \"%1\""
 msgstr "Pašreizēja krāsa „%1“"
 
-#: formcard/android/FormIconDelegate.qml:20
+#: formcard/android/FormIconDelegate.qml:20 formcard/FormIconDelegate.qml:47
 #, kde-format
 msgctxt "@action:button"
 msgid "Icon"
