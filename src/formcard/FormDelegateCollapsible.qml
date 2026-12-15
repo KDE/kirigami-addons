@@ -108,6 +108,7 @@ ColumnLayout {
         spacing: 0
         Layout.fillWidth: true
 
+        enabled: root.expanded
         opacity: 0
         visible: opacity > 0
 
