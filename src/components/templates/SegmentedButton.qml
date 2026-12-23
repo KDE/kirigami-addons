@@ -17,7 +17,12 @@ import QtQuick.Templates as T
 RowLayout {
     id: root
 
-    /*! This property holds the actions represented by the segments. */
+    /*!
+       This property holds the actions represented by the segments.
+
+       The tooltip of a Kirigami.Action is shown on hover. Icon-only segments
+       without one show their text instead.
+     */
     property list<T.Action> actions
 
     /*!

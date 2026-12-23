@@ -48,6 +48,10 @@ Templates.SegmentedButton {
             height: Kirigami.Units.iconSizes.smallMedium
         }
 
+        QQC2.ToolTip.text: (modelData as Kirigami.Action)?.tooltip || (display === QQC2.AbstractButton.IconOnly ? text : "")
+        QQC2.ToolTip.visible: hovered && QQC2.ToolTip.text.length > 0
+        QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+
         contentItem: Delegates.DefaultContentItem {
             itemDelegate: buttonDelegate
             iconItem.Layout.fillWidth: buttonDelegate.modelData instanceof Kirigami.Action

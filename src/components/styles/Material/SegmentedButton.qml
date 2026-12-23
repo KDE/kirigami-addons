@@ -46,6 +46,10 @@ Templates.SegmentedButton {
         icon.width: Kirigami.Units.iconSizes.small
         icon.height: Kirigami.Units.iconSizes.small
 
+        ToolTip.text: (modelData as Kirigami.Action)?.tooltip || (display === T.AbstractButton.IconOnly ? text : "")
+        ToolTip.visible: hovered && ToolTip.text.length > 0
+        ToolTip.delay: Kirigami.Units.toolTipDelay
+
         contentItem: Delegates.DefaultContentItem {
             itemDelegate: button
             iconItem.Layout.fillWidth: button.modelData instanceof Kirigami.Action
