@@ -35,3 +35,24 @@ QUrl FileHelper::folderForFileName(const QString &fileName)
     QFileInfo info(fileName);
     return QUrl::fromLocalFile(info.absoluteDir().path());
 }
+
+// Android's file dialogs return content URIs instead of file URLs
+static bool isContentUri(const QString &path)
+{
+    return path.startsWith(QLatin1StringView("content://"));
+}
+
+bool FileHelper::isAbsolutePath(const QString &path)
+{
+    return isContentUri(path) || QFileInfo(path).isAbsolute();
+}
+
+QString FileHelper::urlToPath(const QUrl &url)
+{
+    return url.isLocalFile() ? url.toLocalFile() : url.toString();
+}
+
+QUrl FileHelper::pathToUrl(const QString &path)
+{
+    return isContentUri(path) ? QUrl(path) : QUrl::fromLocalFile(path);
+}

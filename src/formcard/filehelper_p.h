@@ -4,6 +4,7 @@
 #pragma once
 
 #include <QObject>
+#include <QUrl>
 #include <qqmlregistration.h>
 
 class FileHelper : public QObject
@@ -19,4 +20,7 @@ public:
     Q_INVOKABLE bool folderExists(const QString &fileName);
     Q_INVOKABLE bool parentDirectoryExists(const QString &fileName);
     Q_INVOKABLE QUrl folderForFileName(const QString &fileName);
+    Q_INVOKABLE bool isAbsolutePath(const QString &path);
+    Q_INVOKABLE QString urlToPath(const QUrl &url);
+    Q_INVOKABLE QUrl pathToUrl(const QString &path);
 };

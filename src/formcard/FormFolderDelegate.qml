@@ -67,10 +67,11 @@ AbstractFormDelegate {
     property alias rejectLabel: folderDialog.rejectLabel
 
     /*!
-       \qmlproperty url currentFolder
-       \brief The \l {FolderDialog::currentFolder} {currentFolder} of the folder dialog.
+       \brief The folder in which the folder dialog is opened.
+
+       It is also used as initial value when selectedFolder is not set.
      */
-    property alias currentFolder: folderDialog.currentFolder
+    property url currentFolder
 
     /*!
        \qmlproperty flags options
@@ -79,15 +80,97 @@ AbstractFormDelegate {
     property alias options: folderDialog.options
 
     /*!
-       \qmlproperty url selectedFile
-       \brief The \l {FolderDialog::selectedFolder} {selectedFolder} of the folder dialog.
+       \brief The selected folder.
+
+       Set this property to change the path displayed. It is updated when the
+       user selects a valid folder, or clears the path.
      */
-    property url selectedFolder: textField.text
+    property url selectedFolder
+
+    /*!
+       \brief Whether the selected folder must already exist.
+
+       Set this to false to also accept the absolute path of a folder which
+       will be created later. The delegate does not create the folder.
+
+       \default true
+       \since 1.17.0
+     */
+    property bool mustExist: true
+
+    /*!
+       \qmlproperty var status
+       \brief This property holds the type of the statusMessage.
+
+       Accepted values:
+       \value Kirigami.MessageType.Information (blue color)
+       \value Kirigami.MessageType.Positive (green color)
+       \value Kirigami.MessageType.Warning (orange color)
+       \value Kirigami.MessageType.Error (red color)
+
+       \default Kirigami.MessageType.Information
+       \since 1.17.0
+     */
+    property var status: Kirigami.MessageType.Information
+
+    /*!
+       \brief This property holds the current status message.
+
+       When set, it replaces the built-in error shown for an invalid path.
+
+       \default ""
+       \since 1.17.0
+     */
+    property string statusMessage: ""
+
+    /*!
+       \brief Whether the path currently entered is valid.
+
+       This is updated while the user is typing, before accepted() is emitted.
+
+       \since 1.17.0
+     */
+    readonly property bool acceptableInput: textField.isAcceptable(textField.text)
+
+    /*!
+       \brief This signal is emitted whenever the user edits the path.
+
+       \since 1.17.0
+     */
+    signal textEdited();
 
     /*!
        \brief This signal is emitted when a valid folder is selected
      */
     signal accepted();
+
+    property bool _completed: false
+    property bool _usesCurrentFolder: false
+
+    function _useCurrentFolder(): void {
+        _usesCurrentFolder = true;
+        FormFieldHelper.setPropertyValue(root, "selectedFolder", currentFolder);
+    }
+
+    function _updateText(): void {
+        textField.errorText = "";
+        textField.text = FormCard.FileHelper.urlToPath(selectedFolder);
+    }
+
+    onSelectedFolderChanged: if (_completed) {
+        _usesCurrentFolder = selectedFolder.toString() === currentFolder.toString();
+        _updateText();
+    }
+    onCurrentFolderChanged: if (_completed && (_usesCurrentFolder || selectedFolder.toString() === currentFolder.toString())) {
+        _useCurrentFolder();
+    }
+    Component.onCompleted: {
+        if (selectedFolder.toString().length === 0 && currentFolder.toString().length > 0) {
+            _useCurrentFolder();
+        }
+        _updateText();
+        _completed = true;
+    }
 
     onActiveFocusChanged: { // propagate focus to the text field
         if (activeFocus && !Kirigami.Settings.isMobile) {
@@ -140,33 +223,45 @@ AbstractFormDelegate {
                     id: textField
                     objectName: "pathField"
 
+                    property string errorText: ""
+
+                    function isAcceptable(path: string): bool {
+                        return FormCard.FileHelper.isAbsolutePath(path)
+                            && (FormCard.FileHelper.folderExists(path) || (!root.mustExist && !FormCard.FileHelper.fileExists(path)));
+                    }
+
                     function checkFolder(): void {
                         if (textField.text.length === 0) {
-                            formErrorHandler.visible = false;
+                            errorText = "";
+                            FormFieldHelper.setPropertyValue(root, "selectedFolder", "");
                             return;
                         }
 
-                        if (FormCard.FileHelper.folderExists(textField.text)) {
-                            formErrorHandler.visible = false;
-                            FormFieldHelper.setPropertyValue(root, "selectedFolder", 'file://' + textField.text);
+                        if (isAcceptable(textField.text)) {
+                            errorText = "";
+                            FormFieldHelper.setPropertyValue(root, "selectedFolder", FormCard.FileHelper.pathToUrl(textField.text));
                             root.accepted();
                         } else if (!pathCompletion.popupVisible) {
-                            formErrorHandler.text = I18n.i18nc("@info:status", "The folder doesn't exist.");
-                            formErrorHandler.visible = true;
+                            errorText = root.mustExist
+                                ? I18n.i18nc("@info:status", "The folder doesn't exist.")
+                                : I18n.i18nc("@info:status", "The path isn't a valid folder.");
                         }
                     }
 
                     activeFocusOnTab: false
-                    text: folderDialog.currentFolder.toString().replace("file://", "")
 
                     onEditingFinished: if (!pathCompletion.popupVisible) {
                         checkFolder();
                     }
 
-                    onTextEdited: if (text.length > 0) {
-                        pathCompletion.updateSuggestions();
-                    } else {
-                        pathCompletion.closePopup();
+                    onTextEdited: {
+                        root._usesCurrentFolder = false;
+                        if (text.length > 0) {
+                            pathCompletion.updateSuggestions();
+                        } else {
+                            pathCompletion.closePopup();
+                        }
+                        root.textEdited();
                     }
 
                     onAccepted: if (!pathCompletion.popupVisible) {
@@ -212,11 +307,13 @@ AbstractFormDelegate {
 
             Private.FormInlineMessage {
                 id: formErrorHandler
+                objectName: "statusMessage"
 
-                visible: false
+                visible: text.length > 0
                 Layout.topMargin: visible ? Kirigami.Units.smallSpacing : 0
                 Layout.fillWidth: true
-                type: Kirigami.MessageType.Error
+                text: root.statusMessage || textField.errorText
+                type: root.statusMessage ? root.status : Kirigami.MessageType.Error
             }
 
             Controls.Label {
@@ -242,8 +339,14 @@ AbstractFormDelegate {
 
     FolderDialog {
         id: folderDialog
+
+        Binding on currentFolder {
+            when: root.currentFolder.toString().length > 0
+            value: root.currentFolder
+        }
+
         onAccepted: {
-            textField.text = selectedFolder.toString().replace("file://", "");
+            textField.text = FormCard.FileHelper.urlToPath(selectedFolder);
             textField.checkFolder();
         }
     }

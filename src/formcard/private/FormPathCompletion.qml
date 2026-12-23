@@ -48,7 +48,7 @@ Item {
         const modelIndex = folderModel.hintArray[index];
         const isFolder = folderModel.isFolder(modelIndex);
         const fileName = folderModel.get(modelIndex, "fileName");
-        textField.text = folderModel.folder.toString().replace("file://", "") + folderModel.separator + fileName + (includeFiles && isFolder ? folderModel.separator : "");
+        textField.text = FormCard.FileHelper.urlToPath(folderModel.folder) + folderModel.separator + fileName + (includeFiles && isFolder ? folderModel.separator : "");
 
         if (includeFiles && isFolder) {
             if (updateOnFolder) {

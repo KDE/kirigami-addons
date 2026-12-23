@@ -67,10 +67,11 @@ AbstractFormDelegate {
     property alias rejectLabel: fileDialog.rejectLabel
 
     /*!
-       \qmlproperty url currentFolder
-       \brief The \l {FileDialog::currentFolder} {currentFolder} of the file dialog.
+       \brief The folder in which the file dialog is opened.
+
+       It is also displayed as initial path when selectedFile is not set.
      */
-    property alias currentFolder: fileDialog.currentFolder
+    property url currentFolder
 
     /*!
        \qmlproperty string defaultSuffix
@@ -99,6 +100,8 @@ AbstractFormDelegate {
     /*!
        \qmlproperty url selectedFile
        \brief The \l {FileDialog::selectedFile} {selectedFile} of the file dialog.
+
+       Set this property to change the path displayed.
      */
     property alias selectedFile: fileDialog.selectedFile
 
@@ -117,9 +120,75 @@ AbstractFormDelegate {
     readonly property alias selectedNameFilter: fileDialog.selectedNameFilter
 
     /*!
+       \qmlproperty var status
+       \brief This property holds the type of the statusMessage.
+
+       Accepted values:
+       \value Kirigami.MessageType.Information (blue color)
+       \value Kirigami.MessageType.Positive (green color)
+       \value Kirigami.MessageType.Warning (orange color)
+       \value Kirigami.MessageType.Error (red color)
+
+       \default Kirigami.MessageType.Information
+       \since 1.17.0
+     */
+    property var status: Kirigami.MessageType.Information
+
+    /*!
+       \brief This property holds the current status message.
+
+       When set, it replaces the built-in error shown for an invalid path.
+
+       \default ""
+       \since 1.17.0
+     */
+    property string statusMessage: ""
+
+    /*!
+       \brief Whether the path currently entered is valid.
+
+       This is updated while the user is typing, before accepted() is emitted.
+
+       \since 1.17.0
+     */
+    readonly property bool acceptableInput: textField.isAcceptable(textField.text)
+
+    /*!
+       \brief This signal is emitted whenever the user edits the path.
+
+       \since 1.17.0
+     */
+    signal textEdited();
+
+    /*!
        \brief This signal is emitted when a valid file is selected
      */
     signal accepted();
+
+    property bool _completed: false
+    property bool _usesCurrentFolder: true
+
+    function _updateText(): void {
+        const hasFile = selectedFile.toString().length > 0;
+        if (hasFile || _usesCurrentFolder) {
+            textField.errorText = "";
+            textField.text = FormCard.FileHelper.urlToPath(hasFile ? selectedFile : currentFolder);
+        }
+    }
+
+    // The dialog also changes selectedFile while the user is browsing
+    onSelectedFileChanged: if (_completed && !fileDialog.visible) {
+        _usesCurrentFolder = false;
+        textField.errorText = "";
+        textField.text = FormCard.FileHelper.urlToPath(selectedFile);
+    }
+    onCurrentFolderChanged: if (_completed) {
+        _updateText();
+    }
+    Component.onCompleted: {
+        _updateText();
+        _completed = true;
+    }
 
     onActiveFocusChanged: { // propagate focus to the text field
         if (activeFocus && !Kirigami.Settings.isMobile) {
@@ -172,34 +241,38 @@ AbstractFormDelegate {
                     id: textField
                     objectName: "pathField"
 
+                    property string errorText: ""
+
+                    function isAcceptable(path: string): bool {
+                        if (!FormCard.FileHelper.isAbsolutePath(path)) {
+                            return false;
+                        }
+                        return root.fileMode === FileDialog.SaveFile
+                            ? FormCard.FileHelper.parentDirectoryExists(path) && !FormCard.FileHelper.folderExists(path)
+                            : FormCard.FileHelper.fileExists(path);
+                    }
+
                     function checkFile(): void {
                         if (textField.text.length === 0) {
-                            formErrorHandler.visible = false;
+                            errorText = "";
                             return;
                         }
 
-                        if (root.fileMode === FileDialog.SaveFile) {
-                            if (FormCard.FileHelper.parentDirectoryExists(textField.text)) {
-                                formErrorHandler.visible = false;
-                                FormFieldHelper.setPropertyValue(root, "selectedFile", 'file://' + textField.text);
-                                root.accepted();
-                            } else if (!pathCompletion.popupVisible) {
-                                formErrorHandler.text = I18n.i18nc("@info:status", "The path doesn't exist.");
-                                formErrorHandler.visible = true;
-                            }
-                        } else {
-                            if (FormCard.FileHelper.fileExists(textField.text)) {
-                                FormFieldHelper.setPropertyValue(root, "selectedFile", 'file://' + textField.text);
-                                formErrorHandler.visible = false;
-                                root.accepted();
-                            } else if (!pathCompletion.popupVisible) {
-                                formErrorHandler.text = I18n.i18nc("@info:status", "The file doesn't exist.");
-                                formErrorHandler.visible = true;
+                        if (isAcceptable(textField.text)) {
+                            errorText = "";
+                            FormFieldHelper.setPropertyValue(root, "selectedFile", FormCard.FileHelper.pathToUrl(textField.text));
+                            root.accepted();
+                        } else if (!pathCompletion.popupVisible) {
+                            if (root.fileMode !== FileDialog.SaveFile) {
+                                errorText = I18n.i18nc("@info:status", "The file doesn't exist.");
+                            } else if (FormCard.FileHelper.folderExists(textField.text)) {
+                                errorText = I18n.i18nc("@info:status", "The path is a folder.");
+                            } else {
+                                errorText = I18n.i18nc("@info:status", "The path doesn't exist.");
                             }
                         }
                     }
 
-                    text: fileDialog.currentFolder.toString().replace("file://", "")
                     activeFocusOnTab: false
 
                     onAccepted: if (!pathCompletion.popupVisible) {
@@ -216,10 +289,14 @@ AbstractFormDelegate {
                         checkFile();
                     }
 
-                    onTextEdited: if (text.length > 0) {
-                        pathCompletion.updateSuggestions();
-                    } else {
-                        pathCompletion.closePopup();
+                    onTextEdited: {
+                        root._usesCurrentFolder = false;
+                        if (text.length > 0) {
+                            pathCompletion.updateSuggestions();
+                        } else {
+                            pathCompletion.closePopup();
+                        }
+                        root.textEdited();
                     }
 
                     Keys.onDownPressed: pathCompletion.focusNextSuggestion()
@@ -255,11 +332,13 @@ AbstractFormDelegate {
 
             Private.FormInlineMessage {
                 id: formErrorHandler
+                objectName: "statusMessage"
 
-                visible: false
+                visible: text.length > 0
                 Layout.topMargin: visible ? Kirigami.Units.smallSpacing : 0
                 Layout.fillWidth: true
-                type: Kirigami.MessageType.Error
+                text: root.statusMessage || textField.errorText
+                type: root.statusMessage ? root.status : Kirigami.MessageType.Error
             }
 
             Controls.Label {
@@ -285,8 +364,14 @@ AbstractFormDelegate {
 
     FileDialog {
         id: fileDialog
+
+        Binding on currentFolder {
+            when: root.currentFolder.toString().length > 0
+            value: root.currentFolder
+        }
+
         onAccepted: {
-            textField.text = selectedFile.toString().replace("file://", "");
+            textField.text = FormCard.FileHelper.urlToPath(selectedFile);
             textField.checkFile();
         }
         nameFilters: ["*"]
