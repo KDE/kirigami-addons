@@ -69,7 +69,11 @@ Item {
 
         showFiles: root.includeFiles
         showDirsFirst: root.includeFiles
-        nameFilters: root.nameFilters
+        // FolderListModel only supports patterns, not "Text files (*.txt *.md)"
+        nameFilters: [].concat(...Array.from(root.nameFilters).map(filter => {
+            const patterns = /\(([^()]*)\)\s*$/.exec(filter);
+            return patterns ? patterns[1].split(/[\s;]+/).filter(pattern => pattern.length > 0) : [filter];
+        }))
         folder: FormCard.FileHelper.folderForFileName(root.textField.text)
 
         onStatusChanged: {
@@ -79,6 +83,13 @@ Item {
         }
 
         function updateSuggestions(): void {
+            if (!FormCard.FileHelper.parentDirectoryExists(root.textField.text)) {
+                hintArray.length = 0;
+                hintCount = 0;
+                root.closePopup();
+                return;
+            }
+
             if (status !== FolderListModel.Ready) {
                 return;
             }

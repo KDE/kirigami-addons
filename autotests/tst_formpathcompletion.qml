@@ -75,6 +75,36 @@ Item {
             tryCompare(fileCompletion, "hintCount", 0);
         }
 
+        function test_labelledFilters_data(): list<var> {
+            return [
+                { tag: "one", filters: ["Text files (*.txt)"], count: 2 },
+                { tag: "many", filters: ["Documents (*.txt *.md)"], count: 3 },
+                { tag: "none", filters: ["Calendars (*.ics)"], count: 1 }
+            ];
+        }
+        function test_labelledFilters(data: var): void {
+            fileCompletion.nameFilters = data.filters;
+            fileField.text = root.fixturePath + "/alpha";
+            fileField.forceActiveFocus();
+            tryVerify(() => {
+                fileCompletion.updateSuggestions();
+                return fileCompletion.hintCount === data.count;
+            });
+            fileCompletion.nameFilters = ["*.txt"];
+        }
+
+        function test_noSuggestions_data(): list<var> {
+            return [{ tag: "https://example.org/" }, { tag: "https://" }, { tag: "/missing/folder/" }];
+        }
+        function test_noSuggestions(data: var): void {
+            fileField.forceActiveFocus();
+            fileField.text = data.tag;
+            fileCompletion.updateSuggestions();
+            wait(100);
+            compare(fileCompletion.hintCount, 0);
+            verify(!fileCompletion.popupVisible);
+        }
+
         function test_folderSuggestions(): void {
             folderField.text = root.fixturePath + "/alpha";
             folderField.forceActiveFocus();

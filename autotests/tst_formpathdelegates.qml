@@ -4,6 +4,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtCore
 import QtQuick.Dialogs
 import QtTest
 import org.kde.kirigami as Kirigami
@@ -125,6 +126,7 @@ Item {
             input.forceActiveFocus();
             keyClick("x");
             compare(input.text, "x");
+            compare(field.path, "x");
             compare(editedSpy.count, 1);
             verify(!field.acceptableInput);
         }
@@ -154,6 +156,58 @@ Item {
             field.statusMessage = "Custom";
             compare(message.text, "Custom");
             compare(message.type, Kirigami.MessageType.Warning);
+        }
+
+        function test_homeFolder(): void {
+            const home = FormCard.FileHelper.urlToPath(StandardPaths.writableLocation(StandardPaths.HomeLocation));
+            const folder = create(folderComponent, { mustExist: false });
+            const folderInput = findChild(folder, "pathField");
+            folderInput.text = "~/missing-folder";
+            verify(folder.acceptableInput);
+            folderInput.checkFolder();
+            compare(FormCard.FileHelper.urlToPath(folder.selectedFolder), home + "/missing-folder");
+            compare(folder.path, home + "/missing-folder");
+
+            const file = create(fileComponent, { fileMode: FileDialog.SaveFile });
+            const fileInput = findChild(file, "pathField");
+            fileInput.text = "~/missing-file.txt";
+            fileInput.checkFile();
+            compare(FormCard.FileHelper.urlToPath(file.selectedFile), home + "/missing-file.txt");
+        }
+
+        function test_remoteUrl_data(): list<var> {
+            return [
+                { tag: "open", mode: FileDialog.OpenFile, url: "https://example.org/a%20b.ics?x=1#y", allow: true, valid: true },
+                { tag: "save", mode: FileDialog.SaveFile, url: "https://example.org/a.ics", allow: true, valid: true },
+                { tag: "disabled", mode: FileDialog.SaveFile, url: "https://example.org/a.ics", allow: false, valid: false },
+                { tag: "incomplete", mode: FileDialog.SaveFile, url: "https://", allow: true, valid: false }
+            ];
+        }
+        function test_remoteUrl(data: var): void {
+            const field = create(fileComponent, { fileMode: data.mode, allowRemoteUrls: data.allow });
+            const input = findChild(field, "pathField");
+            input.text = data.url;
+            compare(field.acceptableInput, data.valid);
+            input.checkFile();
+            compare(acceptedSpy.count, data.valid ? 1 : 0);
+            if (data.valid) {
+                const expected = Qt.url(data.url);
+                compare(field.selectedFile, expected);
+            }
+        }
+
+        function test_parentFolder_data(): list<var> {
+            return [
+                { tag: "required", mustExist: true, path: "/missing/a.txt", valid: false },
+                { tag: "optional", mustExist: false, path: "/missing/a.txt", valid: true },
+                { tag: "no-name", mustExist: false, path: "/missing/", valid: false },
+                { tag: "folder", mustExist: false, path: root.fixturePath, valid: false }
+            ];
+        }
+        function test_parentFolder(data: var): void {
+            const field = create(fileComponent, { fileMode: FileDialog.SaveFile, parentFolderMustExist: data.mustExist });
+            findChild(field, "pathField").text = data.path;
+            compare(field.acceptableInput, data.valid);
         }
 
         function test_file(): void {

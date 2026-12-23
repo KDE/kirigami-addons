@@ -124,6 +124,15 @@ AbstractFormDelegate {
     property string statusMessage: ""
 
     /*!
+       \qmlproperty string path
+       \brief The text currently entered, which might not be a valid path.
+
+       \sa acceptableInput
+       \since 1.17.0
+     */
+    readonly property alias path: textField.text
+
+    /*!
        \brief Whether the path currently entered is valid.
 
        This is updated while the user is typing, before accepted() is emitted.

@@ -98,12 +98,34 @@ AbstractFormDelegate {
     property alias options: fileDialog.options
 
     /*!
-       \qmlproperty url selectedFile
-       \brief The \l {FileDialog::selectedFile} {selectedFile} of the file dialog.
+       \brief The selected file.
 
-       Set this property to change the path displayed.
+       Set this property to change the path displayed. It is updated when the
+       user selects a valid file.
      */
-    property alias selectedFile: fileDialog.selectedFile
+    property url selectedFile
+
+    /*!
+       \brief Whether the URL of a remote file can also be entered.
+
+       Only the syntax of the URL is checked, not whether the file exists.
+
+       \default false
+       \since 1.17.0
+     */
+    property bool allowRemoteUrls: false
+
+    /*!
+       \brief Whether the parent folder of the file must already exist.
+
+       Set this to false to also accept a file in a folder which will be
+       created later. The delegate does not create the folder. This is only
+       used when fileMode is FileDialog.SaveFile.
+
+       \default true
+       \since 1.17.0
+     */
+    property bool parentFolderMustExist: true
 
     /*!
        \qmlproperty list<url> selectedFiles
@@ -145,6 +167,15 @@ AbstractFormDelegate {
     property string statusMessage: ""
 
     /*!
+       \qmlproperty string path
+       \brief The text currently entered, which might not be a valid path.
+
+       \sa acceptableInput
+       \since 1.17.0
+     */
+    readonly property alias path: textField.text
+
+    /*!
        \brief Whether the path currently entered is valid.
 
        This is updated while the user is typing, before accepted() is emitted.
@@ -176,17 +207,27 @@ AbstractFormDelegate {
         }
     }
 
-    // The dialog also changes selectedFile while the user is browsing
-    onSelectedFileChanged: if (_completed && !fileDialog.visible) {
+    function _updateDialog(): void {
+        const path = FormCard.FileHelper.urlToPath(selectedFile);
+        const isLocal = path.length > 0 && !FormCard.FileHelper.isRemoteUrl(path);
+        if (isLocal && selectedFile.toString() !== fileDialog.selectedFile.toString()
+            && (fileMode === FileDialog.SaveFile || FormCard.FileHelper.fileExists(path))) {
+            fileDialog.selectedFile = selectedFile;
+        }
+    }
+
+    onSelectedFileChanged: if (_completed) {
         _usesCurrentFolder = false;
         textField.errorText = "";
         textField.text = FormCard.FileHelper.urlToPath(selectedFile);
+        _updateDialog();
     }
     onCurrentFolderChanged: if (_completed) {
         _updateText();
     }
     Component.onCompleted: {
         _updateText();
+        _updateDialog();
         _completed = true;
     }
 
@@ -244,12 +285,17 @@ AbstractFormDelegate {
                     property string errorText: ""
 
                     function isAcceptable(path: string): bool {
+                        if (FormCard.FileHelper.isRemoteUrl(path)) {
+                            return root.allowRemoteUrls;
+                        }
                         if (!FormCard.FileHelper.isAbsolutePath(path)) {
                             return false;
                         }
-                        return root.fileMode === FileDialog.SaveFile
-                            ? FormCard.FileHelper.parentDirectoryExists(path) && !FormCard.FileHelper.folderExists(path)
-                            : FormCard.FileHelper.fileExists(path);
+                        if (root.fileMode !== FileDialog.SaveFile) {
+                            return FormCard.FileHelper.fileExists(path);
+                        }
+                        return !path.endsWith("/") && !FormCard.FileHelper.folderExists(path)
+                            && (!root.parentFolderMustExist || FormCard.FileHelper.parentDirectoryExists(path));
                     }
 
                     function checkFile(): void {
