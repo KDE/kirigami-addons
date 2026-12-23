@@ -2,13 +2,14 @@
 # This file is distributed under the same license as the kirigami-addons package.
 #
 # SPDX-FileCopyrightText: 2024, 2025 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: kirigami-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-14 01:06+0000\n"
-"PO-Revision-Date: 2025-08-21 10:33+0300\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-20 12:40+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -47,12 +48,10 @@ msgstr "Par KDE"
 #, kde-format
 msgctxt "@title:menu"
 msgid "File"
-msgstr ""
+msgstr "Datne"
 
 #: actions/abstractkirigamiapplication.cpp:209
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Settings"
+#, kde-format
 msgctxt "@title:menu"
 msgid "Settings"
 msgstr "Iestatījumi"
@@ -61,7 +60,7 @@ msgstr "Iestatījumi"
 #, kde-format
 msgctxt "@title:menu"
 msgid "Help"
-msgstr ""
+msgstr "Palīdzība"
 
 #: actions/private/keysequencehelper.cpp:117
 #, kde-format
@@ -100,7 +99,7 @@ msgstr "„%1“ taustiņu kombināciju ēno šādas globālās darbības:\n"
 #, kde-format
 msgctxt "@info"
 msgid "Action '%1' in context '%2'\n"
-msgstr "Darbība „%1“, kas notiek „%2“ kontekstā\n"
+msgstr "Darbība „%1“ kontekstā „%2“\n"
 
 #: actions/private/keysequencehelper.cpp:152
 #, kde-format
@@ -112,7 +111,7 @@ msgstr "„%1“ taustiņu kombinācija ēno šādas globālās darbības:\n"
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Conflict with Standard Application Shortcut"
-msgstr "Konflikts ar programmu standarta saīsni"
+msgstr "Konflikts ar standarta lietotņu saīsni"
 
 #: actions/private/keysequencehelper.cpp:195
 #, kde-format
@@ -122,9 +121,9 @@ msgid ""
 "some applications use.\n"
 "Do you really want to use it as a global shortcut as well?"
 msgstr ""
-"Taustiņu kombināciju „%1“ citas programmas bieži izmanto kā standarta "
-"kombināciju darbībai „%2“.\n"
-"Vai tiešām vēlaties to izmantot arī kā globālu saīsni?"
+"Taustiņu kombinācija „%1“ tiek izmantota arī standarta darbībai „%2“, ko "
+"izmanto dažas lietotnes.\n"
+"Vai tiešām vēlaties to izmantot arī kā globālo saīsni?"
 
 #: actions/private/KeySequenceItem.qml:131
 #, kde-format
@@ -144,10 +143,9 @@ msgid ""
 "Click on the button, then enter the shortcut like you would in the program.\n"
 "Example for Ctrl+A: hold the Ctrl key and press A."
 msgstr ""
-"Klikšķiniet uz pogas, pēc tam ierakstiet saīsni tā, kā to spiestu "
+"Noklikšķiniet uz pogas un pēc tam ievadiet saīsni tā, kā to darītu "
 "programmā.\n"
-"Piemēram, lai ievadītu saīsni „Ctrl+A“, nospiežot un pieturot nospiestu "
-"„Ctrl“ taustiņu, nospiediet „A“."
+"Piemērs saīsnei Ctrl+A: turiet nospiestu taustiņu Ctrl un nospiediet A."
 
 #: actions/private/KeySequenceItem.qml:184
 #, kde-format
@@ -183,7 +181,7 @@ msgstr "Filtrēt…"
 #, kde-format
 msgctxt "@title:window"
 msgid "Shortcut: %1"
-msgstr "Saīsne: „%1“"
+msgstr "Saīsne: %1"
 
 #: actions/private/ShortcutsEditor.qml:98
 #, kde-format
@@ -226,7 +224,7 @@ msgstr "Par KDE"
 #, kde-format
 msgctxt "@title:window"
 msgid "Failed to Load Application"
-msgstr ""
+msgstr "Neizdevās ielādēt lietotni"
 
 #: app/kirigamiappdefaults.cpp:138
 #, kde-format
@@ -235,12 +233,14 @@ msgid ""
 "Could not load the QML application. This issue might be caused by your "
 "distribution. Please report it to your distribution first."
 msgstr ""
+"Neizdevās ielādēt QML lietotni. Šo problēmu var būt izraisījis jūsu "
+"distributīvs. Lūdzu, vispirms ziņojiet par to sava distributīva uzturētājiem."
 
 #: app/kirigamiappdefaults.cpp:145
 #, kde-format
 msgctxt "@info"
 msgid "Could not load the QML application."
-msgstr ""
+msgstr "Neizdevās ielādēt QML lietotni."
 
 #: components/AbstractMaximizeComponent.qml:138
 #, kde-format
@@ -323,7 +323,7 @@ msgstr "Lejupielādēt"
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Success"
-msgstr "Izdevās"
+msgstr "Veiksmīgi"
 
 #: components/templates/MessageDialog.qml:242
 #: components/templates/MessageDialog.qml:248
@@ -402,18 +402,16 @@ msgid "Go Next"
 msgstr "Iet uz nākamo"
 
 #: dateandtime/TimePicker.qml:111
-#, fuzzy, kde-format
-#| msgid "Hours"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Hour"
-msgstr "Stundas"
+msgstr "Stunda"
 
 #: dateandtime/TimePicker.qml:119
-#, fuzzy, kde-format
-#| msgid "Minutes"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Minute"
-msgstr "Minūtes"
+msgstr "Minūte"
 
 #: dateandtime/TimePicker.qml:140
 #, kde-format
@@ -422,12 +420,10 @@ msgid ":"
 msgstr ":"
 
 #: dateandtime/TimePopup.qml:47
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Select file"
+#, kde-format
 msgctxt "@title:dialog"
 msgid "Select time"
-msgstr "Atlasīt datni"
+msgstr "Atlasīt laiku"
 
 #: formcard/aboutcomponent.cpp:102
 #, kde-format
@@ -444,7 +440,7 @@ msgstr "KDE Frameworks"
 #, kde-format
 msgctxt "@info"
 msgid "Collection of libraries created by the KDE Community to extend Qt."
-msgstr "KDE kopienas izveidotas bibliotēkas „Qt“ paplašināšanai."
+msgstr "KDE kopienas izveidots bibliotēku kopums „Qt“ paplašināšanai."
 
 #: formcard/aboutcomponent.cpp:112
 #, kde-format
@@ -455,12 +451,12 @@ msgstr "Qt"
 #, kde-format
 msgctxt "@info"
 msgid "Cross-platform application development framework."
-msgstr "Vairāku platformu programmu izstrādes satvars."
+msgstr "Vairāku platformu lietotņu izstrādes ietvars."
 
 #: formcard/aboutcomponent.cpp:114
 #, kde-format
 msgid "Using %1 and built against %2"
-msgstr "Izmanto „%1“ un ir būvēts pret „%2“"
+msgstr "Izmanto %1 un būvēts ar %2"
 
 #: formcard/aboutcomponent.cpp:121
 #, kde-format
@@ -515,15 +511,15 @@ msgid ""
 "the world's finest Free Software. Everyone is welcome to join and contribute "
 "to KDE, including you."
 msgstr ""
-"KDE ir starptautiska programmētāju, mākslinieku, rakstnieku un tulkotāju "
-"kopiena, kuri ir vienojušies brīvās programmatūras izstrādē. KDE izstrādā "
-"„Plasma“ darba vidi, simtiem programmu un daudzas programmatūras "
-"bibliotēkas, kas tām visām ir pamatā.\n"
+"KDE ir pasaules mēroga programmatūras inženieru, mākslinieku, rakstnieku, "
+"tulkotāju un radītāju kopiena, kas ir apņēmusies izstrādāt brīvo "
+"programmatūru. KDE veido „Plasma“ darbvirsmas vidi, simtiem lietotņu un "
+"daudzas programmatūras bibliotēkas, kas tās atbalsta.\n"
 "\n"
 "KDE ir uz sadarbību vērsts projekts: to vai tā kopējo virzienu nekontrolē "
 "kāda viena atsevišķa vienība. Tā vietā mēs strādājam visi kopā ar mērķi "
 "izveidot pasaulē labāko brīvo programmatūru. Aicinām ikkatru mums "
-"pievienoties no piedalīties KDE veidošanā — arī Tevi!"
+"pievienoties un piedalīties KDE veidošanā — arī Tevi!"
 
 #: formcard/AboutKDEPage.qml:92 formcard/AboutPage.qml:224
 #, kde-format
@@ -533,7 +529,7 @@ msgstr "Mājaslapa"
 #: formcard/AboutKDEPage.qml:98
 #, kde-format
 msgid "Report bugs"
-msgstr "Ziņo par kļūdām"
+msgstr "Ziņot par kļūdām"
 
 #: formcard/AboutKDEPage.qml:107
 #, kde-format
@@ -549,17 +545,16 @@ msgid ""
 "tracking system to register your wish. Make sure you use the severity called "
 "\"Wishlist\"."
 msgstr ""
-"Programmatūru vienmēr iespējams uzlabot, ko KDE komanda ir gatava darīt. "
-"Tomēr mēs vēlamies arī no Tevis, lietotāj, dzirdēt, kas nedarbojas tā, kā to "
-"vēlies, vai kas varētu darboties labāk.\n"
+"Programmatūru vienmēr iespējams uzlabot, un KDE komanda ir gatava to darīt. "
+"Tomēr Tev — lietotājam — ir jāpastāsta mums, kad kaut kas nedarbojas, kā "
+"gaidīts, vai varētu darboties labāk.\n"
 "\n"
-"KDE eksistē kļūdu izsekošanas sistēma. Spied uz zemāk esošās pogas, lai "
-"iesniegtu ziņojumu par kļūdu, vai izmanto programmas „Par“ lapu, lai ziņotu "
-"par konkrētās programmas kļūdu.\n"
+"KDE ir kļūdu izsekošanas sistēma. Spied uz zemāk esošās pogas, lai iesniegtu "
+"ziņojumu par kļūdu, vai izmanto programmas „Par“ lapu, lai ziņotu par "
+"konkrētās programmas kļūdu.\n"
 "\n"
-"Tāpat arī aicinām izmantot kļūdu izsekošanas sistēmu, ja Tev ir kāds "
-"ieteikums par uzlabojumiem, tomēr tādā gadījumā neaizmirsti norādīt, ka tas "
-"ir lūgums („Wishlist“)."
+"Ja Tev ir kāds ieteikums par uzlabojumiem, aicinām to reģistrēt kļūdu "
+"izsekošanas sistēmā. Neaizmirsti norādīt nopietnību „Wishlist“."
 
 #: formcard/AboutKDEPage.qml:116
 #, kde-format
@@ -569,7 +564,7 @@ msgstr "Ziņot par kļūdu"
 #: formcard/AboutKDEPage.qml:121
 #, kde-format
 msgid "Join us"
-msgstr "Pievienojies mums"
+msgstr "Pievienojieties mums"
 
 #: formcard/AboutKDEPage.qml:127
 #, kde-format
@@ -580,13 +575,13 @@ msgid ""
 msgstr ""
 "Lai būtu daļa no KDE komandas, Tev nav obligāti jābūt programmētājam. Vari "
 "pievienoties valodu komandām, kuru dalībnieki tulko programmu saskarni. Vai "
-"arī vari zīmēt attēlus, veidot tēmas, skaņas vai pilnveidot dokumentāciju. "
+"arī vari veidot grafiku, motīvus, skaņas vai pilnveidot dokumentāciju. "
 "Lēmums ir Tavās rokās!"
 
 #: formcard/AboutKDEPage.qml:132 formcard/AboutPage.qml:248
 #, kde-format
 msgid "Get Involved"
-msgstr "Iesaisties"
+msgstr "Iesaistieties"
 
 #: formcard/AboutKDEPage.qml:139
 #, kde-format
@@ -596,7 +591,7 @@ msgstr "Dokumentācija izstrādātājiem"
 #: formcard/AboutKDEPage.qml:145
 #, kde-format
 msgid "Support us"
-msgstr "Atbalsti mūs"
+msgstr "Atbalstiet mūs"
 
 #: formcard/AboutKDEPage.qml:151
 #, kde-format
@@ -621,17 +616,16 @@ msgstr ""
 "KDE programmatūra ir un vienmēr būs pieejama bez maksas, tomēr tās izveide "
 "nepaliek bez izdevumiem.\n"
 "\n"
-"Lai atbalstītu KDE kopienas darbu, esam Vācijā reģistrējuši bezpeļņas "
-"organizācija „KDE e.V.“, kas pārstāv KDE kopienu juridiskos un finanšu "
-"jautājumos.\n"
+"Lai atbalstītu izstrādi, KDE kopiena ir nodibinājusi „KDE e.V.“ — Vācijā "
+"juridiski reģistrētu bezpeļņas organizāciju. „KDE e.V.“ pārstāv KDE kopienu "
+"juridiskos un finanšu jautājumos.\n"
 "\n"
-"KDE gūst labumu no dažādas palīdzības — tostarp arī finansiālas. Ziedotos "
-"līdzekļus izmantojam, lai kompensētu dalībnieku darbu un segtu citus "
-"izdevumus, kas rodas, sniedzot projektam atbalstu. Tāpat līdzekļi tiek "
-"izmantoti juridiskam atbalstam un konferenču un sapulču organizēšanai.\n"
+"KDE gūst labumu no dažādas palīdzības — tostarp arī finansiālas. Līdzekļus "
+"izmantojam, lai atlīdzinātu dalībniekiem un citiem izdevumus, kas viņiem "
+"rodas, sniedzot ieguldījumu. Pārējie līdzekļi tiek izmantoti juridiskam "
+"atbalstam un konferenču un sanāksmju organizēšanai.\n"
 "\n"
-"Mēs mudināt arī Tevi atbalstīt mūsu pieliktās pūles ar finansiālu "
-"ziedojumu.\n"
+"Mēs mudinām arī Tevi atbalstīt mūsu pūles ar finansiālu ziedojumu.\n"
 "\n"
 "Jau iepriekš sirsnīgi pateicamies par atbalstu!"
 
@@ -671,36 +665,34 @@ msgstr "Ziņot par kļūdu"
 #: formcard/AboutPage.qml:291
 #, kde-format
 msgid "Matrix Channel"
-msgstr ""
+msgstr "„Matrix“ kanāls"
 
 #: formcard/AboutPage.qml:307
 #, kde-format
 msgid "Mastodon"
-msgstr ""
+msgstr "Mastodon"
 
 #: formcard/AboutPage.qml:319
 #, kde-format
 msgid "Source Code"
-msgstr ""
+msgstr "Pirmkods"
 
 #: formcard/AboutPage.qml:329
 #, kde-format
 msgctxt "@title:group"
 msgid "Releases"
-msgstr ""
+msgstr "Laidieni"
 
 #: formcard/AboutPage.qml:377 formcard/private/AboutReleaseDialog.qml:71
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Information"
+#, kde-format
 msgid "More information"
-msgstr "Informācija"
+msgstr "Plašāka informācija"
 
 #: formcard/AboutPage.qml:386
 #, kde-format
 msgctxt "@action:button"
 msgid "Show previous releases"
-msgstr ""
+msgstr "Rādīt iepriekšējos laidienus"
 
 #: formcard/AboutPage.qml:393
 #, kde-format
@@ -745,17 +737,16 @@ msgid "Send an email to %1"
 msgstr "Sūtīt e-pasta vēstuli „%1“"
 
 #: formcard/AboutPage.qml:575 formcard/AboutPage.qml:636
-#, fuzzy, kde-format
-#| msgid "Visit %1's KDE Store page"
+#, kde-format
 msgctxt "@action:button"
 msgid "Visit %1's website"
-msgstr "Apmeklēt „%1“ KDE veikala lapu"
+msgstr "Apmeklēt „%1“ tīmekļa vietni"
 
 #: formcard/AboutPage.qml:623
 #, kde-format
 msgctxt "@action:button"
 msgid "Show license for %1"
-msgstr ""
+msgstr "Rādīt „%1“ licenci"
 
 #: formcard/android/FormColorDelegate.qml:43 formcard/FormColorDelegate.qml:53
 #, kde-format
@@ -767,7 +758,7 @@ msgstr "Krāsa"
 #, kde-format
 msgctxt "Accessible description"
 msgid "Current color \"%1\""
-msgstr "Pašreizēja krāsa „%1“"
+msgstr "Pašreizējā krāsa „%1“"
 
 #: formcard/android/FormIconDelegate.qml:20 formcard/FormIconDelegate.qml:47
 #, kde-format
@@ -779,7 +770,7 @@ msgstr "Ikona"
 #, kde-format
 msgctxt "Displayed in place of the date if the selected day is today"
 msgid "Today"
-msgstr "Šodiena"
+msgstr "Šodien"
 
 #: formcard/FormDateTimeDelegate.qml:260 formcard/FormDateTimeDelegate.qml:413
 #, kde-format
@@ -791,7 +782,7 @@ msgstr "Nav iestatīts"
 #, kde-format
 msgctxt "@action:button"
 msgid "Reset"
-msgstr ""
+msgstr "Atiestatīt"
 
 #: formcard/FormFileDelegate.qml:187
 #, kde-format
@@ -827,7 +818,7 @@ msgstr "Mape nepastāv."
 #, kde-format
 msgctxt "@action:button"
 msgid "Select folder"
-msgstr "Atlasiet mapi"
+msgstr "Atlasīt mapi"
 
 #: formcard/FormFolderDelegate.qml:208
 #, kde-format
@@ -865,49 +856,39 @@ msgstr "%1/%2"
 #, kde-format
 msgctxt "@action:button"
 msgid "Done"
-msgstr ""
+msgstr "Gatavs"
 
 #: formcard/private/AboutReleaseDialog.qml:16
 #, kde-format
 msgid "Release history"
-msgstr ""
+msgstr "Laidienu vēsture"
 
 #: onboarding/private/OnboardingOverlay.qml:202
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Go Previous"
+#, kde-format
 msgctxt "@action:button"
 msgid "Previous"
-msgstr "Iet uz iepriekšējo"
+msgstr "Iepriekšējais"
 
 #: onboarding/private/OnboardingOverlay.qml:203
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Go Previous"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Previous"
-msgstr "Iet uz iepriekšējo"
+msgstr "Iepriekšējais"
 
 #: onboarding/private/OnboardingOverlay.qml:222
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Go Next"
+#, kde-format
 msgctxt "@action:button"
 msgid "Next"
-msgstr "Iet uz nākamo"
+msgstr "Nākamais"
 
 #: onboarding/private/OnboardingOverlay.qml:223
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Go Next"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Next"
-msgstr "Iet uz nākamo"
+msgstr "Nākamais"
 
 #: onboarding/private/OnboardingOverlay.qml:238
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Cancel"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Cancel"
 msgstr "Atcelt"
@@ -941,21 +922,21 @@ msgstr "Iestatījumi"
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Search…"
-msgstr ""
+msgstr "Meklēt…"
 
 #: settings/private/ConfigMobilePage.qml:174
 #: settings/private/ConfigWindow.qml:168
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Searching…"
-msgstr ""
+msgstr "Meklē…"
 
 #: settings/private/ConfigMobilePage.qml:175
 #: settings/private/ConfigWindow.qml:169
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No matching settings"
-msgstr ""
+msgstr "Nav atbilstošu iestatījumu"
 
 #: settings/private/SonnetConfigPage.qml:40
 #, kde-format
@@ -985,7 +966,7 @@ msgstr "Automātiski noteikt valodu"
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Selected default language:"
-msgstr "Izvēlētā noklusējuma valoda:"
+msgstr "Atlasītā noklusējuma valoda:"
 
 #: settings/private/SonnetConfigPage.qml:77
 #, kde-format
@@ -1005,8 +986,8 @@ msgid ""
 "%1 will provide spell checking and suggestions for the languages listed here "
 "when autodetection is enabled."
 msgstr ""
-"%1 nodrošinās pareizrakstības pārbaudi un ieteikumus sarakstā norādītajām "
-"valodām, ja ir ieslēgta valodu automātiska noteikšana."
+"%1 nodrošinās pareizrakstības pārbaudi un ieteikumus šeit uzskaitītajām "
+"valodām, ja ir ieslēgta automātiskā noteikšana."
 
 #: settings/private/SonnetConfigPage.qml:104
 #, kde-format
@@ -1059,19 +1040,19 @@ msgstr "Tastatūras saīsnes"
 #, kde-format
 msgctxt "@info:search keyword"
 msgid "Hotkey"
-msgstr ""
+msgstr "karstais taustiņš"
 
 #: settings/ShortcutsConfigurationModule.qml:33
 #, kde-format
 msgctxt "@info:search keyword"
 msgid "Key binding"
-msgstr ""
+msgstr "taustiņu piesaiste"
 
 #: settings/ShortcutsConfigurationModule.qml:34
 #, kde-format
 msgctxt "@info:search keyword"
 msgid "Accelerator"
-msgstr ""
+msgstr "paātrinātājs"
 
 #: settings/SpellcheckingConfigurationModule.qml:16
 #, kde-format
