@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kirigami-addons6\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-14 01:06+0000\n"
+"POT-Creation-Date: 2026-12-24 00:57+0000\n"
 "PO-Revision-Date: 2026-12-05 00:11+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
@@ -303,14 +303,14 @@ msgctxt "@action:button"
 msgid "Close"
 msgstr "Cerrar"
 
-#: components/ConvergentContextMenu.qml:319
-#: components/ConvergentContextMenu.qml:429
+#: components/ConvergentContextMenu.qml:327
+#: components/ConvergentContextMenu.qml:432
 #, kde-format
 msgctxt "@action:button"
 msgid "Go Back"
 msgstr "Volver"
 
-#: components/ConvergentContextMenu.qml:403
+#: components/ConvergentContextMenu.qml:406
 #: formcard/templates/FormCardDialog.qml:122
 #, kde-format
 msgctxt "@action:button close dialog"
@@ -789,43 +789,57 @@ msgctxt "@action:button"
 msgid "Reset"
 msgstr "Restablecer"
 
-#: formcard/FormFileDelegate.qml:187
-#, kde-format
-msgctxt "@info:status"
-msgid "The path doesn't exist."
-msgstr "La ruta no existe."
-
-#: formcard/FormFileDelegate.qml:196
+#: formcard/FormFileDelegate.qml:313
 #, kde-format
 msgctxt "@info:status"
 msgid "The file doesn't exist."
 msgstr "El archivo no existe."
 
-#: formcard/FormFileDelegate.qml:244
+#: formcard/FormFileDelegate.qml:315
+#, kde-format
+msgctxt "@info:status"
+msgid "The path is a folder."
+msgstr ""
+
+#: formcard/FormFileDelegate.qml:317
+#, kde-format
+msgctxt "@info:status"
+msgid "The path doesn't exist."
+msgstr "La ruta no existe."
+
+#: formcard/FormFileDelegate.qml:367
 #, kde-format
 msgctxt "@action:button"
 msgid "Select file"
 msgstr "Seleccionar archivo"
 
-#: formcard/FormFileDelegate.qml:251
+#: formcard/FormFileDelegate.qml:374
 #, kde-format
 msgctxt "@info:placeholderwrapMode"
 msgid "No file selected"
 msgstr "No se ha seleccionado ningún archivo"
 
-#: formcard/FormFolderDelegate.qml:154
+#: formcard/FormFolderDelegate.qml:255
 #, kde-format
 msgctxt "@info:status"
 msgid "The folder doesn't exist."
 msgstr "La carpeta no existe."
 
-#: formcard/FormFolderDelegate.qml:201
+#: formcard/FormFolderDelegate.qml:256
+#, fuzzy, kde-format
+#| msgctxt "@info:status"
+#| msgid "The path doesn't exist."
+msgctxt "@info:status"
+msgid "The path isn't a valid folder."
+msgstr "La ruta no existe."
+
+#: formcard/FormFolderDelegate.qml:305
 #, kde-format
 msgctxt "@action:button"
 msgid "Select folder"
 msgstr "Seleccionar carpeta"
 
-#: formcard/FormFolderDelegate.qml:208
+#: formcard/FormFolderDelegate.qml:312
 #, kde-format
 msgctxt "@info:placeholderwrapMode"
 msgid "No folder selected"

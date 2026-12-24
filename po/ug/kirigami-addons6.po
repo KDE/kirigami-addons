@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kirigami-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-14 01:06+0000\n"
+"POT-Creation-Date: 2026-12-24 00:57+0000\n"
 "PO-Revision-Date: 2026-09-23 06:56+0900\n"
 "Last-Translator: Abduqadir Abliz <sahranbay@gmail.com>\n"
 "Language-Team: Uyghur <kde-i18n-doc@kde.org>\n"
@@ -288,14 +288,14 @@ msgctxt "@action:button"
 msgid "Close"
 msgstr "ياپ"
 
-#: components/ConvergentContextMenu.qml:319
-#: components/ConvergentContextMenu.qml:429
+#: components/ConvergentContextMenu.qml:327
+#: components/ConvergentContextMenu.qml:432
 #, kde-format
 msgctxt "@action:button"
 msgid "Go Back"
 msgstr "كەينىگە"
 
-#: components/ConvergentContextMenu.qml:403
+#: components/ConvergentContextMenu.qml:406
 #: formcard/templates/FormCardDialog.qml:122
 #, kde-format
 msgctxt "@action:button close dialog"
@@ -738,43 +738,55 @@ msgctxt "@action:button"
 msgid "Reset"
 msgstr ""
 
-#: formcard/FormFileDelegate.qml:187
-#, kde-format
-msgctxt "@info:status"
-msgid "The path doesn't exist."
-msgstr ""
-
-#: formcard/FormFileDelegate.qml:196
+#: formcard/FormFileDelegate.qml:313
 #, kde-format
 msgctxt "@info:status"
 msgid "The file doesn't exist."
 msgstr ""
 
-#: formcard/FormFileDelegate.qml:244
+#: formcard/FormFileDelegate.qml:315
+#, kde-format
+msgctxt "@info:status"
+msgid "The path is a folder."
+msgstr ""
+
+#: formcard/FormFileDelegate.qml:317
+#, kde-format
+msgctxt "@info:status"
+msgid "The path doesn't exist."
+msgstr ""
+
+#: formcard/FormFileDelegate.qml:367
 #, kde-format
 msgctxt "@action:button"
 msgid "Select file"
 msgstr "ھۆججەت تاللا"
 
-#: formcard/FormFileDelegate.qml:251
+#: formcard/FormFileDelegate.qml:374
 #, kde-format
 msgctxt "@info:placeholderwrapMode"
 msgid "No file selected"
 msgstr "ھۆججەت تاللانمىغان"
 
-#: formcard/FormFolderDelegate.qml:154
+#: formcard/FormFolderDelegate.qml:255
 #, kde-format
 msgctxt "@info:status"
 msgid "The folder doesn't exist."
 msgstr ""
 
-#: formcard/FormFolderDelegate.qml:201
+#: formcard/FormFolderDelegate.qml:256
+#, kde-format
+msgctxt "@info:status"
+msgid "The path isn't a valid folder."
+msgstr ""
+
+#: formcard/FormFolderDelegate.qml:305
 #, kde-format
 msgctxt "@action:button"
 msgid "Select folder"
 msgstr "قىسقۇچ تاللا"
 
-#: formcard/FormFolderDelegate.qml:208
+#: formcard/FormFolderDelegate.qml:312
 #, kde-format
 msgctxt "@info:placeholderwrapMode"
 msgid "No folder selected"
