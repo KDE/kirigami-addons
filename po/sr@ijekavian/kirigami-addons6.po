@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: kirigami-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-24 00:57+0000\n"
-"PO-Revision-Date: 2026-12-11 18:18+0100\n"
+"PO-Revision-Date: 2026-12-24 10:00+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
 "Language: sr@ijekavian\n"
@@ -794,7 +794,7 @@ msgstr "Фајл не постоји."
 #, kde-format
 msgctxt "@info:status"
 msgid "The path is a folder."
-msgstr ""
+msgstr "Путања је фасцикла."
 
 #: formcard/FormFileDelegate.qml:317
 #, kde-format
@@ -821,12 +821,10 @@ msgid "The folder doesn't exist."
 msgstr "Фасцикла не постоји."
 
 #: formcard/FormFolderDelegate.qml:256
-#, fuzzy, kde-format
-#| msgctxt "@info:status"
-#| msgid "The path doesn't exist."
+#, kde-format
 msgctxt "@info:status"
 msgid "The path isn't a valid folder."
-msgstr "Путања не постоји."
+msgstr "Путања није исправна фасцикла."
 
 #: formcard/FormFolderDelegate.qml:305
 #, kde-format

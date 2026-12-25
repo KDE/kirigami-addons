@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kirigami-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-24 00:57+0000\n"
-"PO-Revision-Date: 2026-12-05 06:14+0100\n"
+"PO-Revision-Date: 2026-12-24 05:41+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -792,7 +792,7 @@ msgstr "ფაილი არ არსებობს."
 #, kde-format
 msgctxt "@info:status"
 msgid "The path is a folder."
-msgstr ""
+msgstr "ბილიკი საქაღალდეა."
 
 #: formcard/FormFileDelegate.qml:317
 #, kde-format
@@ -819,12 +819,10 @@ msgid "The folder doesn't exist."
 msgstr "საქაღალდე არ არსებობს."
 
 #: formcard/FormFolderDelegate.qml:256
-#, fuzzy, kde-format
-#| msgctxt "@info:status"
-#| msgid "The path doesn't exist."
+#, kde-format
 msgctxt "@info:status"
 msgid "The path isn't a valid folder."
-msgstr "ბილიკი არ არსებობს."
+msgstr "ბილიკი სწორი საქაღალდე არაა."
 
 #: formcard/FormFolderDelegate.qml:305
 #, kde-format

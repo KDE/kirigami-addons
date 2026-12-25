@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: kirigami-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-24 00:57+0000\n"
-"PO-Revision-Date: 2026-12-04 09:35+0100\n"
+"PO-Revision-Date: 2026-12-24 08:49+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -802,7 +802,7 @@ msgstr "El fitxer no existeix."
 #, kde-format
 msgctxt "@info:status"
 msgid "The path is a folder."
-msgstr ""
+msgstr "El camí és una carpeta."
 
 #: formcard/FormFileDelegate.qml:317
 #, kde-format
@@ -829,12 +829,10 @@ msgid "The folder doesn't exist."
 msgstr "La carpeta no existeix."
 
 #: formcard/FormFolderDelegate.qml:256
-#, fuzzy, kde-format
-#| msgctxt "@info:status"
-#| msgid "The path doesn't exist."
+#, kde-format
 msgctxt "@info:status"
 msgid "The path isn't a valid folder."
-msgstr "El camí no existeix."
+msgstr "El camí no és una carpeta vàlida."
 
 #: formcard/FormFolderDelegate.qml:305
 #, kde-format

@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kirigami-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-24 00:57+0000\n"
-"PO-Revision-Date: 2026-12-04 07:42+0100\n"
+"PO-Revision-Date: 2026-12-24 07:28+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -795,7 +795,7 @@ msgstr "Datoteka ne obstaja."
 #, kde-format
 msgctxt "@info:status"
 msgid "The path is a folder."
-msgstr ""
+msgstr "Pot je mapa."
 
 #: formcard/FormFileDelegate.qml:317
 #, kde-format
@@ -822,12 +822,10 @@ msgid "The folder doesn't exist."
 msgstr "Mapa ne obstaja."
 
 #: formcard/FormFolderDelegate.qml:256
-#, fuzzy, kde-format
-#| msgctxt "@info:status"
-#| msgid "The path doesn't exist."
+#, kde-format
 msgctxt "@info:status"
 msgid "The path isn't a valid folder."
-msgstr "Pot ne obstaja."
+msgstr "Pot ni veljavna mapa."
 
 #: formcard/FormFolderDelegate.qml:305
 #, kde-format
