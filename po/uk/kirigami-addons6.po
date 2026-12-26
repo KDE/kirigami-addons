@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kirigami-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-24 00:57+0000\n"
-"PO-Revision-Date: 2026-12-04 08:35+0200\n"
+"PO-Revision-Date: 2026-12-25 14:15+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -800,7 +800,7 @@ msgstr "Файла не існує."
 #, kde-format
 msgctxt "@info:status"
 msgid "The path is a folder."
-msgstr ""
+msgstr "Шлях є текою."
 
 #: formcard/FormFileDelegate.qml:317
 #, kde-format
@@ -827,12 +827,10 @@ msgid "The folder doesn't exist."
 msgstr "Теки не існує."
 
 #: formcard/FormFolderDelegate.qml:256
-#, fuzzy, kde-format
-#| msgctxt "@info:status"
-#| msgid "The path doesn't exist."
+#, kde-format
 msgctxt "@info:status"
 msgid "The path isn't a valid folder."
-msgstr "Шляху не існує."
+msgstr "Шлях не є коректною текою."
 
 #: formcard/FormFolderDelegate.qml:305
 #, kde-format
