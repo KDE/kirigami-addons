@@ -179,9 +179,8 @@ Kirigami.ApplicationWindow {
         }
         const page = pageForModule(module);
 
-        while (root.pageStack.length > 1) {
-            root.pageStack.pop(null);
-        }
+        // Remove the sub-pages of the previous module.
+        root.pageStack.pop(root.pageStack.get(0));
         root.pageStack.replace(page);
 
         root.currentModule = module;
