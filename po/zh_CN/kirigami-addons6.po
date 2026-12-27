@@ -781,7 +781,7 @@ msgstr "此文件不存在。"
 #, kde-format
 msgctxt "@info:status"
 msgid "The path is a folder."
-msgstr ""
+msgstr "路径是一个文件夹。"
 
 #: formcard/FormFileDelegate.qml:317
 #, kde-format
@@ -808,12 +808,10 @@ msgid "The folder doesn't exist."
 msgstr "此文件夹不存在。"
 
 #: formcard/FormFolderDelegate.qml:256
-#, fuzzy, kde-format
-#| msgctxt "@info:status"
-#| msgid "The path doesn't exist."
+#, kde-format
 msgctxt "@info:status"
 msgid "The path isn't a valid folder."
-msgstr "此路径不存在。"
+msgstr "路径不是一个有效的文件夹。"
 
 #: formcard/FormFolderDelegate.qml:305
 #, kde-format
