@@ -6,6 +6,7 @@
 
 #include <QQmlContext>
 #include <QQmlEngine>
+#include <QStandardPaths>
 #include <QtQuickTest/quicktest.h>
 
 #include <KLocalizedString>
@@ -20,6 +21,7 @@ class KirigamiAddonsSetup : public QObject
 public:
     KirigamiAddonsSetup()
     {
+        QStandardPaths::setTestModeEnabled(true);
     }
 
 public Q_SLOTS:

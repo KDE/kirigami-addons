@@ -25,8 +25,19 @@ if (NOT QT6_IS_SHARED_LIBS_BUILD)
     qt6_import_qml_plugins(qmltest)
 endif()
 
+kconfig_target_kcfg_file(qmltest
+    FILE settingsconfig.kcfg
+    CLASS_NAME SettingsConfig
+    MUTATORS
+    GENERATE_PROPERTIES
+    GENERATE_MOC
+    SINGLETON
+    QML_REGISTRATION
+)
+
 target_link_libraries(qmltest PRIVATE
     test-artefacts
+    KF6::ConfigGui
     Qt6::QuickTest
     Qt6::Qml
     KF6::I18n
@@ -59,6 +70,7 @@ kirigami_add_tests(
     tst_formtextfields.qml
     tst_formdelegatebindings.qml
     tst_messagedialog.qml
+    tst_settingbinding.qml
     tst_settingssearch.qml
     tst_formpathcompletion.qml
     tst_formpathdelegates.qml

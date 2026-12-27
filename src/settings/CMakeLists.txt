@@ -22,9 +22,15 @@ ecm_target_qml_sources(settingsplugin SOURCES
     ShortcutsConfigurationModule.qml
 )
 
+target_sources(settingsplugin PRIVATE
+    setting.cpp
+    setting.h
+)
+
 target_link_libraries(settingsplugin PRIVATE
     Qt6::Quick
     Qt6::Qml
+    KF6::ConfigCore
 )
 
 ecm_finalize_qml_module(settingsplugin DESTINATION ${KDE_INSTALL_QMLDIR} EXPORT KirigamiAddonsTargets)
