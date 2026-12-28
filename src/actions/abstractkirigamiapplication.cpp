@@ -230,7 +230,7 @@ void AbstractKirigamiApplication::setupActions()
 
 void AbstractKirigamiApplication::quit()
 {
-    qGuiApp->exit();
+    qGuiApp->quit();
 }
 
 QObject *AbstractKirigamiApplication::configurationView() const
