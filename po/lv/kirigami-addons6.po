@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: kirigami-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-24 00:57+0000\n"
-"PO-Revision-Date: 2026-12-23 10:47+0200\n"
+"PO-Revision-Date: 2026-12-27 17:20+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -794,7 +794,7 @@ msgstr "Datne nepastāv."
 #, kde-format
 msgctxt "@info:status"
 msgid "The path is a folder."
-msgstr ""
+msgstr "Šis ceļš ir mape."
 
 #: formcard/FormFileDelegate.qml:317
 #, kde-format
@@ -821,12 +821,10 @@ msgid "The folder doesn't exist."
 msgstr "Mape nepastāv."
 
 #: formcard/FormFolderDelegate.qml:256
-#, fuzzy, kde-format
-#| msgctxt "@info:status"
-#| msgid "The path doesn't exist."
+#, kde-format
 msgctxt "@info:status"
 msgid "The path isn't a valid folder."
-msgstr "Ceļš nepastāv."
+msgstr "Šis ceļš nav derīga mape."
 
 #: formcard/FormFolderDelegate.qml:305
 #, kde-format

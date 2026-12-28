@@ -1,0 +1,1076 @@
+# Uzbek translations for kirigami-addons package.
+# Copyright (C) 2026 This file is copyright:
+# This file is distributed under the same license as the kirigami-addons package.
+# SPDX-FileCopyrightText: 2026 Mirzobek Idiyev <idiyevmh@gmail.com>
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kirigami-addons\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-12-24 00:57+0000\n"
+"PO-Revision-Date: 2026-12-24 00:57+0000\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, kde-format
+msgctxt "NAME OF TRANSLATORS"
+msgid "Your names"
+msgstr "Mirzobek Idiyev"
+
+#, kde-format
+msgctxt "EMAIL OF TRANSLATORS"
+msgid "Your emails"
+msgstr "idiyevmh@gmail.com"
+
+#: actions/abstractkirigamiapplication.cpp:163
+#, kde-format
+msgid "Open Command Bar"
+msgstr "Buyruqlar panelini oçiş"
+
+#: actions/abstractkirigamiapplication.cpp:185 formcard/AboutPage.qml:127
+#, kde-format
+msgid "About %1"
+msgstr "%1 haqida"
+
+#: actions/abstractkirigamiapplication.cpp:192 formcard/AboutKDEPage.qml:25
+#, kde-format
+msgid "About KDE"
+msgstr "KDE haqida"
+
+#: actions/abstractkirigamiapplication.cpp:202
+#, kde-format
+msgctxt "@title:menu"
+msgid "File"
+msgstr "Fayl"
+
+#: actions/abstractkirigamiapplication.cpp:209
+#, kde-format
+msgctxt "@title:menu"
+msgid "Settings"
+msgstr "Sozlamalar"
+
+#: actions/abstractkirigamiapplication.cpp:222
+#, kde-format
+msgctxt "@title:menu"
+msgid "Help"
+msgstr "Yordam"
+
+#: actions/private/keysequencehelper.cpp:117
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Reserved Shortcut"
+msgstr "Band qilingan tugmalar birikmasi"
+
+#: actions/private/keysequencehelper.cpp:119
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The F12 key is reserved on Windows, so cannot be used for a global "
+"shortcut.\n"
+"Please choose another one."
+msgstr ""
+"F12 tugmasi Windows tizimida band qilingan, şuning uçun global tugmalar "
+"birikmasi sifatida işlatib bölmaydi.\n"
+"Iltimos, boşqasini tanlang."
+
+#: actions/private/keysequencehelper.cpp:143
+#, kde-format
+msgctxt ""
+"@title:dialog This happen when a global shortcut is already defined with the "
+"same shortcut"
+msgid "Global Shortcut Shadowing"
+msgstr "Global tugmalar birikmasining qoplanişi"
+
+#: actions/private/keysequencehelper.cpp:146
+#, kde-format
+msgctxt "@info"
+msgid "The '%1' key combination is shadowed by following global actions:\n"
+msgstr "'%1' tugmalar birikmasi quyidagi global amallar tomonidan qoplangan:\n"
+
+#: actions/private/keysequencehelper.cpp:148
+#: actions/private/keysequencehelper.cpp:154
+#, kde-format
+msgctxt "@info"
+msgid "Action '%1' in context '%2'\n"
+msgstr "'%2' kontekstida '%1' amali\n"
+
+#: actions/private/keysequencehelper.cpp:152
+#, kde-format
+msgctxt "@info"
+msgid "The '%1' key combination shadows following global actions:\n"
+msgstr "'%1' tugmalar birikmasi quyidagi global amallarni qoplaydi:\n"
+
+#: actions/private/keysequencehelper.cpp:193
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Conflict with Standard Application Shortcut"
+msgstr "Standart ilova tugmalar birikmasi bilan ziddiyat"
+
+#: actions/private/keysequencehelper.cpp:195
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The '%1' key combination is also used for the standard action \"%2\" that "
+"some applications use.\n"
+"Do you really want to use it as a global shortcut as well?"
+msgstr ""
+"'%1' tugmalar birikmasi baʼzi ilovalar foydalanadigan \"%2\" standart amali "
+"uçun ham işlatiladi.\n"
+"Rostdan ham uni global tugmalar birikmasi sifatida ham işlatmoqçimisiz?"
+
+#: actions/private/KeySequenceItem.qml:131
+#, kde-format
+msgctxt "What the user inputs now will be taken as the new shortcut"
+msgid "Input"
+msgstr "Kiritiş"
+
+#: actions/private/KeySequenceItem.qml:132
+#, kde-format
+msgctxt "No shortcut defined"
+msgid "None"
+msgstr "Yöq"
+
+#: actions/private/KeySequenceItem.qml:143
+#, kde-format
+msgid ""
+"Click on the button, then enter the shortcut like you would in the program.\n"
+"Example for Ctrl+A: hold the Ctrl key and press A."
+msgstr ""
+"Tugmani bosing, söngra dasturdagi kabi tugmalar birikmasini kiriting.\n"
+"Ctrl+A uçun misol: Ctrl tugmasini bosib turib, A tugmasini bosing."
+
+#: actions/private/KeySequenceItem.qml:184
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Clear Key Sequence"
+msgstr "Tugmalar ketma-ketligini tozalaş"
+
+#: actions/private/KeySequenceItem.qml:200
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Cancel Key Sequence Recording"
+msgstr "Tugmalar ketma-ketligini yozib olişni bekor qiliş"
+
+#: actions/private/KQuickCommandBarPage.qml:56
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "No results found"
+msgstr "Heç qanday natija topilmadi"
+
+#: actions/private/ShortcutsEditor.qml:21 actions/StatefulWindow.qml:104
+#, kde-format
+msgctxt "@title:window"
+msgid "Shortcuts"
+msgstr "Tezkor tugmalar"
+
+#: actions/private/ShortcutsEditor.qml:32
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Filter…"
+msgstr "Filtr…"
+
+#: actions/private/ShortcutsEditor.qml:78
+#, kde-format
+msgctxt "@title:window"
+msgid "Shortcut: %1"
+msgstr "Tugmalar birikmasi: %1"
+
+#: actions/private/ShortcutsEditor.qml:98
+#, kde-format
+msgctxt "@label"
+msgid "Shortcut:"
+msgstr "Tugmalar birikmasi:"
+
+#: actions/private/ShortcutsEditor.qml:153
+#: actions/private/ShortcutsEditor.qml:181
+#, kde-format
+msgctxt "@label"
+msgid "Alternative:"
+msgstr "Muqobil:"
+
+#: actions/private/ShortcutsEditor.qml:219
+#, kde-format
+msgctxt "Placeholder message"
+msgid "No shortcuts found"
+msgstr "Tezkor tugmalar topilmadi"
+
+#: actions/shortcutsmodel.cpp:41
+#, kde-format
+msgctxt "List separator"
+msgid ", "
+msgstr ", "
+
+#: actions/StatefulWindow.qml:114
+#, kde-format
+msgctxt "@title:window"
+msgid "About %1"
+msgstr "%1 haqida"
+
+#: actions/StatefulWindow.qml:127
+#, kde-format
+msgctxt "@title:window"
+msgid "About KDE"
+msgstr "KDE haqida"
+
+#: app/kirigamiappdefaults.cpp:137 app/kirigamiappdefaults.cpp:144
+#, kde-format
+msgctxt "@title:window"
+msgid "Failed to Load Application"
+msgstr "Ilovani yuklab bölmadi"
+
+#: app/kirigamiappdefaults.cpp:138
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Could not load the QML application. This issue might be caused by your "
+"distribution. Please report it to your distribution first."
+msgstr ""
+"QML ilovasini yuklab bölmadi. Bu muammo distributivingiz tufayli yuzaga "
+"kelgan bölişi mumkin. Iltimos, avval bu haqda distributivingizga xabar "
+"bering."
+
+#: app/kirigamiappdefaults.cpp:145
+#, kde-format
+msgctxt "@info"
+msgid "Could not load the QML application."
+msgstr "QML ilovasini yuklab bölmadi."
+
+#: components/AbstractMaximizeComponent.qml:138
+#, kde-format
+msgid "Close"
+msgstr "Yopiş"
+
+#: components/AlbumMaximizeComponent.qml:151
+#, kde-format
+msgid "Zoom in"
+msgstr "Kattalaştiriş"
+
+#: components/AlbumMaximizeComponent.qml:156
+#, kde-format
+msgid "Zoom out"
+msgstr "Kiçiklaştiriş"
+
+#: components/AlbumMaximizeComponent.qml:162
+#, kde-format
+msgid "Rotate left"
+msgstr "Çapga buriş"
+
+#: components/AlbumMaximizeComponent.qml:168
+#, kde-format
+msgid "Rotate right"
+msgstr "Öngga buriş"
+
+#: components/AlbumMaximizeComponent.qml:173
+#, kde-format
+msgctxt "@action:intoolbar"
+msgid "Show caption"
+msgstr "Taglavhani körsatiş"
+
+#: components/AlbumMaximizeComponent.qml:173
+#, kde-format
+msgctxt "@action:intoolbar"
+msgid "Hide caption"
+msgstr "Taglavhani yaşiriş"
+
+#: components/AlbumMaximizeComponent.qml:179
+#, kde-format
+msgid "Save as"
+msgstr "Boşqa nom bilan saqlaş"
+
+#: components/AlbumMaximizeComponent.qml:256
+#, kde-format
+msgid "Previous image"
+msgstr "Oldingi rasm"
+
+#: components/AlbumMaximizeComponent.qml:274
+#, kde-format
+msgid "Next image"
+msgstr "Keyingi rasm"
+
+#: components/Banner.qml:186 formcard/private/AboutDialog.qml:44
+#, kde-format
+msgctxt "@action:button"
+msgid "Close"
+msgstr "Yopiş"
+
+#: components/ConvergentContextMenu.qml:327
+#: components/ConvergentContextMenu.qml:432
+#, kde-format
+msgctxt "@action:button"
+msgid "Go Back"
+msgstr "Orqaga qaytiş"
+
+#: components/ConvergentContextMenu.qml:406
+#: formcard/templates/FormCardDialog.qml:122
+#, kde-format
+msgctxt "@action:button close dialog"
+msgid "Close"
+msgstr "Yopiş"
+
+#: components/DownloadAction.qml:41
+#, kde-format
+msgid "Download"
+msgstr "Yuklab oliş"
+
+#: components/templates/MessageDialog.qml:240
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Success"
+msgstr "Muvaffaqiyat"
+
+#: components/templates/MessageDialog.qml:242
+#: components/templates/MessageDialog.qml:248
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Warning"
+msgstr "Ogohlantiriş"
+
+#: components/templates/MessageDialog.qml:244
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Error"
+msgstr "Xato"
+
+#: components/templates/MessageDialog.qml:246
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Information"
+msgstr "Maʼlumot"
+
+#: components/templates/MessageDialog.qml:374
+#, kde-format
+msgctxt "@label:checkbox"
+msgid "Do not show again"
+msgstr "Boşqa körsatilmasin"
+
+#: components/VideoMaximizeDelegate.qml:282
+#, kde-format
+msgctxt "@action:button"
+msgid "Volume"
+msgstr "Ovoz balandligi"
+
+#: dateandtime/DatePopup.qml:104 onboarding/private/OnboardingOverlay.qml:237
+#, kde-format
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr "Bekor qiliş"
+
+#: dateandtime/DatePopup.qml:116 dateandtime/TimePopup.qml:77
+#, kde-format
+msgctxt "@action:button"
+msgid "Select"
+msgstr "Tanlaş"
+
+#: dateandtime/private/DatePicker.qml:276
+#, kde-format
+msgid "Day"
+msgstr "Kun"
+
+#: dateandtime/private/DatePicker.qml:279
+#, kde-format
+msgid "Month"
+msgstr "Oy"
+
+#: dateandtime/private/DatePicker.qml:282
+#, kde-format
+msgid "Year"
+msgstr "Yil"
+
+#: dateandtime/private/DatePicker.qml:367
+#, kde-format
+msgctxt "@action:button"
+msgid "Go Previous"
+msgstr "Oldingisiga ötiş"
+
+#: dateandtime/private/DatePicker.qml:380
+#, kde-format
+msgctxt "@action:button"
+msgid "Jump to today"
+msgstr "Bugunga ötiş"
+
+#: dateandtime/private/DatePicker.qml:387
+#, kde-format
+msgctxt "@action:button"
+msgid "Go Next"
+msgstr "Keyingisiga ötiş"
+
+#: dateandtime/TimePicker.qml:111
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Hour"
+msgstr "Soat"
+
+#: dateandtime/TimePicker.qml:119
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Minute"
+msgstr "Daqiqa"
+
+#: dateandtime/TimePicker.qml:140
+#, kde-format
+msgctxt "Time separator"
+msgid ":"
+msgstr ":"
+
+#: dateandtime/TimePopup.qml:47
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Select time"
+msgstr "Vaqtni tanlaş"
+
+#: formcard/aboutcomponent.cpp:102
+#, kde-format
+msgctxt "@info Platform name"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+#: formcard/aboutcomponent.cpp:106
+#, kde-format
+msgid "KDE Frameworks"
+msgstr "KDE Frameworks"
+
+#: formcard/aboutcomponent.cpp:107
+#, kde-format
+msgctxt "@info"
+msgid "Collection of libraries created by the KDE Community to extend Qt."
+msgstr ""
+"Qt imkoniyatlarini kengaytiriş uçun KDE hamjamiyati tomonidan yaratilgan "
+"kutubxonalar töplami."
+
+#: formcard/aboutcomponent.cpp:112
+#, kde-format
+msgid "Qt"
+msgstr "Qt"
+
+#: formcard/aboutcomponent.cpp:113
+#, kde-format
+msgctxt "@info"
+msgid "Cross-platform application development framework."
+msgstr "Kross-platforma ilovalarni işlab çiqiş freymvorki."
+
+#: formcard/aboutcomponent.cpp:114
+#, kde-format
+msgid "Using %1 and built against %2"
+msgstr "%1 işlatilmoqda va %2 asosida yiğilgan"
+
+#: formcard/aboutcomponent.cpp:121
+#, kde-format
+msgctxt "Linux packaging format"
+msgid "Flatpak"
+msgstr "Flatpak"
+
+#: formcard/aboutcomponent.cpp:124
+#, kde-format
+msgctxt "Linux packaging format"
+msgid "Snap"
+msgstr "Snap"
+
+#: formcard/aboutcomponent.cpp:127
+#, kde-format
+msgctxt "Linux packaging format"
+msgid "AppImage"
+msgstr "AppImage"
+
+#: formcard/aboutcomponent.cpp:130
+#, kde-format
+msgctxt "@info"
+msgid "Distribution method."
+msgstr "Tarqatiş usuli."
+
+#: formcard/aboutcomponent.cpp:134
+#, kde-format
+msgctxt "@info"
+msgid "Underlying platform."
+msgstr "Asosiy platforma."
+
+#: formcard/AboutKDEPage.qml:69
+#, kde-format
+msgid "KDE"
+msgstr "KDE"
+
+#: formcard/AboutKDEPage.qml:78
+#, kde-format
+msgid "Be Free!"
+msgstr "Erkin böling!"
+
+#: formcard/AboutKDEPage.qml:85
+#, kde-format
+msgid ""
+"KDE is a world-wide community of software engineers, artists, writers, "
+"translators and creators who are committed to Free Software development. KDE "
+"produces the Plasma desktop environment, hundreds of applications, and the "
+"many software libraries that support them.\n"
+"\n"
+"KDE is a cooperative enterprise: no single entity controls its direction or "
+"products. Instead, we work together to achieve the common goal of building "
+"the world's finest Free Software. Everyone is welcome to join and contribute "
+"to KDE, including you."
+msgstr ""
+"KDE — Erkin dasturiy taʼminotni işlab çiqişga sodiq bölgan dastur "
+"muhandislari, rassomlar, yozuvçilar, tarjimonlar va ijodkorlardan iborat "
+"butunjahon hamjamiyatidir. KDE Plasma iş stoli muhitini, yuzlab ilovalarni "
+"hamda ularni qöllab-quvvatlovçi köplab dasturiy kutubxonalarni yaratadi.\n"
+"\n"
+"KDE hamkorlikka asoslangan taşkilotdir: uning yönalişi yoki mahsulotlarini "
+"yagona bir şaxs yoki taşkilot nazorat qilmaydi. Aksinça, biz dunyodagi eng "
+"yaxşi Erkin dasturiy taʼminotni yaratişdek umumiy maqsadga erişiş uçun "
+"birgalikda işlaymiz. KDEʼga qöşiliş va hissa qöşiş uçun har kim, jumladan "
+"siz ham mamnuniyat bilan taklif qilinasiz."
+
+#: formcard/AboutKDEPage.qml:92 formcard/AboutPage.qml:224
+#, kde-format
+msgid "Homepage"
+msgstr "Boş sahifa"
+
+#: formcard/AboutKDEPage.qml:98
+#, kde-format
+msgid "Report bugs"
+msgstr "Xatolar haqida xabar beriş"
+
+#: formcard/AboutKDEPage.qml:107
+#, kde-format
+msgid ""
+"Software can always be improved, and the KDE team is ready to do so. "
+"However, you - the user - must tell us when something does not work as "
+"expected or could be done better.\n"
+"\n"
+"KDE has a bug tracking system. Use the button below to file a bug, or use "
+"the program's About page to report a bug specific to this application.\n"
+"\n"
+"If you have a suggestion for improvement then you are welcome to use the bug "
+"tracking system to register your wish. Make sure you use the severity called "
+"\"Wishlist\"."
+msgstr ""
+"Dasturiy taʼminotni har doim yaxşilaş mumkin va KDE jamoasi bunga tayyor. "
+"Biroq, biror narsa kutilganidek işlamasa yoki yaxşiroq bölişi mumkin bölsa, "
+"buni bizga siz — foydalanuvçi — aytişingiz kerak.\n"
+"\n"
+"KDE xatolarni kuzatiş tizimiga ega. Xato haqida xabar beriş uçun quyidagi "
+"tugmadan foydalaning yoki uşbu ilovaga oid xato haqida xabar beriş uçun "
+"dasturning «Haqida» sahifasidan foydalaning.\n"
+"\n"
+"Agar takomillaştiriş böyiça taklifingiz bölsa, istagingizni röyxatdan "
+"ötkaziş uçun xatolarni kuzatiş tizimidan foydalanişingiz mumkin. «Wishlist» "
+"deb nomlangan muhimlik darajasini tanlaşni unutmang."
+
+#: formcard/AboutKDEPage.qml:116
+#, kde-format
+msgid "Report a bug"
+msgstr "Xato haqida xabar beriş"
+
+#: formcard/AboutKDEPage.qml:121
+#, kde-format
+msgid "Join us"
+msgstr "Bizga qöşiling"
+
+#: formcard/AboutKDEPage.qml:127
+#, kde-format
+msgid ""
+"You do not have to be a software developer to be a member of the KDE team. "
+"You can join the language teams that translate program interfaces. You can "
+"provide graphics, themes, sounds, and improved documentation. You decide!"
+msgstr ""
+"KDE jamoasi aʼzosi böliş uçun dasturçi bölişingiz şart emas. Dastur "
+"interfeyslarini tarjima qiluvçi til jamoalariga qöşilişingiz mumkin. Siz "
+"grafikalar, mavzular, tovuşlar va takomillaştirilgan hujjatlarni taqdim "
+"etişingiz mumkin. Tanlov öz qölingizda!"
+
+#: formcard/AboutKDEPage.qml:132 formcard/AboutPage.qml:248
+#, kde-format
+msgid "Get Involved"
+msgstr "Iştirok etiş"
+
+#: formcard/AboutKDEPage.qml:139
+#, kde-format
+msgid "Developer Documentation"
+msgstr "Dasturçi hujjatlari"
+
+#: formcard/AboutKDEPage.qml:145
+#, kde-format
+msgid "Support us"
+msgstr "Bizni qöllab-quvvatlang"
+
+#: formcard/AboutKDEPage.qml:151
+#, kde-format
+msgid ""
+"KDE software is and will always be available free of charge, however "
+"creating it is not free.\n"
+"\n"
+"To support development the KDE community has formed the KDE e.V., a non-"
+"profit organization legally founded in Germany. KDE e.V. represents the KDE "
+"community in legal and financial matters.\n"
+"\n"
+"KDE benefits from many kinds of contributions, including financial. We use "
+"the funds to reimburse members and others for expenses they incur when "
+"contributing. Further funds are used for legal support and organizing "
+"conferences and meetings.\n"
+"\n"
+"We would like to encourage you to support our efforts with a financial "
+"donation.\n"
+"\n"
+"Thank you very much in advance for your support."
+msgstr ""
+"KDE dasturiy taʼminoti doimo bepul taqdim etiladi va şunday bölib qoladi, "
+"biroq uni yaratiş xarajatsiz emas.\n"
+"\n"
+"Rivojlanişni qöllab-quvvatlaş uçun KDE hamjamiyati Germaniyada rasman taşkil "
+"etilgan notijorat taşkilot — KDE e.V. ni tuzgan. KDE e.V. huquqiy va "
+"moliyaviy masalalarda KDE hamjamiyati nomidan vakillik qiladi.\n"
+"\n"
+"KDE körsatiladigan har qanday hissalardan, jumladan moliyaviy yordamdan ham "
+"manfaatdor. Biz mablağlarni aʼzolar va boşqa iştirokçilarning hissa qöşiş "
+"jarayonida qilgan xarajatlarini qoplaş uçun sarflaymiz. Qolgan mablağlar "
+"huquqiy yordam hamda konferensiya va uçraşuvlarni taşkil etişga "
+"yönaltiriladi.\n"
+"\n"
+"Sizni saʼy-harakatlarimizni moliyaviy xayriya bilan qöllab-quvvatlaşga "
+"çorlaymiz.\n"
+"\n"
+"Qöllab-quvvatlaganingiz uçun oldindan katta rahmat."
+
+#: formcard/AboutKDEPage.qml:160
+#, kde-format
+msgid "KDE e.V."
+msgstr "KDE e.V."
+
+#: formcard/AboutKDEPage.qml:166 formcard/AboutPage.qml:232
+#, kde-format
+msgid "Donate"
+msgstr "Xayriya qiliş"
+
+#: formcard/AboutPage.qml:173
+#, kde-format
+msgid "Copyright"
+msgstr "Mualliflik huquqi"
+
+#: formcard/AboutPage.qml:181
+#, kde-format
+msgid "Description"
+msgstr "Tavsif"
+
+#: formcard/AboutPage.qml:193
+#, kde-format
+msgid "License"
+msgid_plural "Licenses"
+msgstr[0] "Litsenziya"
+msgstr[1] "Litsenziyalar"
+
+#: formcard/AboutPage.qml:278
+#, kde-format
+msgid "Report a Bug"
+msgstr "Xato haqida xabar beriş"
+
+#: formcard/AboutPage.qml:291
+#, kde-format
+msgid "Matrix Channel"
+msgstr "Matrix kanali"
+
+#: formcard/AboutPage.qml:307
+#, kde-format
+msgid "Mastodon"
+msgstr "Mastodon"
+
+#: formcard/AboutPage.qml:319
+#, kde-format
+msgid "Source Code"
+msgstr "Manba kodi"
+
+#: formcard/AboutPage.qml:329
+#, kde-format
+msgctxt "@title:group"
+msgid "Releases"
+msgstr "Relizlar"
+
+#: formcard/AboutPage.qml:377 formcard/private/AboutReleaseDialog.qml:71
+#, kde-format
+msgid "More information"
+msgstr "Batafsil maʼlumot"
+
+#: formcard/AboutPage.qml:386
+#, kde-format
+msgctxt "@action:button"
+msgid "Show previous releases"
+msgstr "Oldingi relizlarni körsatiş"
+
+#: formcard/AboutPage.qml:393
+#, kde-format
+msgid "Libraries in use"
+msgstr "Foydalanilayotgan kutubxonalar"
+
+#: formcard/AboutPage.qml:397
+#, kde-format
+msgctxt "@action:button"
+msgid "Copy to Clipboard"
+msgstr "Almaşiş buferiga nusxalaş"
+
+#: formcard/AboutPage.qml:401
+#, kde-format
+msgctxt "@info"
+msgid "System information copied to clipboard."
+msgstr "Tizim maʼlumotlari almaşiş buferiga nusxalandi."
+
+#: formcard/AboutPage.qml:416
+#, kde-format
+msgid "Authors"
+msgstr "Mualliflar"
+
+#: formcard/AboutPage.qml:432
+#, kde-format
+msgid "Credits"
+msgstr "Minnatdorçilik"
+
+#: formcard/AboutPage.qml:448
+#, kde-format
+msgid "Translators"
+msgstr "Tarjimonlar"
+
+#: formcard/AboutPage.qml:553 formcard/AboutPage.qml:557
+#, kde-format
+msgid "Visit %1's KDE Store page"
+msgstr "%1 ning KDE Store sahifasiga ötiş"
+
+#: formcard/AboutPage.qml:564 formcard/AboutPage.qml:568
+#, kde-format
+msgid "Send an email to %1"
+msgstr "%1 ga elektron xat yuboriş"
+
+#: formcard/AboutPage.qml:575 formcard/AboutPage.qml:636
+#, kde-format
+msgctxt "@action:button"
+msgid "Visit %1's website"
+msgstr "%1 ning veb-saytiga ötiş"
+
+#: formcard/AboutPage.qml:623
+#, kde-format
+msgctxt "@action:button"
+msgid "Show license for %1"
+msgstr "%1 litsenziyasini körsatiş"
+
+#: formcard/android/FormColorDelegate.qml:43 formcard/FormColorDelegate.qml:53
+#, kde-format
+msgctxt "@action:button"
+msgid "Color"
+msgstr "Rang"
+
+#: formcard/android/FormColorDelegate.qml:44 formcard/FormColorDelegate.qml:54
+#, kde-format
+msgctxt "Accessible description"
+msgid "Current color \"%1\""
+msgstr "Joriy rang \"%1\""
+
+#: formcard/android/FormIconDelegate.qml:20 formcard/FormIconDelegate.qml:47
+#, kde-format
+msgctxt "@action:button"
+msgid "Icon"
+msgstr "Belgi"
+
+#: formcard/FormDateTimeDelegate.qml:233
+#, kde-format
+msgctxt "Displayed in place of the date if the selected day is today"
+msgid "Today"
+msgstr "Bugun"
+
+#: formcard/FormDateTimeDelegate.qml:260 formcard/FormDateTimeDelegate.qml:413
+#, kde-format
+msgctxt "Date is not set"
+msgid "Not set"
+msgstr "Belgilanmagan"
+
+#: formcard/FormDateTimeDelegate.qml:311 formcard/FormDateTimeDelegate.qml:429
+#, kde-format
+msgctxt "@action:button"
+msgid "Reset"
+msgstr "Tiklaş"
+
+#: formcard/FormFileDelegate.qml:313
+#, kde-format
+msgctxt "@info:status"
+msgid "The file doesn't exist."
+msgstr "Fayl mavjud emas."
+
+#: formcard/FormFileDelegate.qml:315
+#, kde-format
+msgctxt "@info:status"
+msgid "The path is a folder."
+msgstr "Bu yöl jildga tegişli."
+
+#: formcard/FormFileDelegate.qml:317
+#, kde-format
+msgctxt "@info:status"
+msgid "The path doesn't exist."
+msgstr "Bu yöl mavjud emas."
+
+#: formcard/FormFileDelegate.qml:367
+#, kde-format
+msgctxt "@action:button"
+msgid "Select file"
+msgstr "Faylni tanlaş"
+
+#: formcard/FormFileDelegate.qml:374
+#, kde-format
+msgctxt "@info:placeholderwrapMode"
+msgid "No file selected"
+msgstr "Heç qanday fayl tanlanmagan"
+
+#: formcard/FormFolderDelegate.qml:255
+#, kde-format
+msgctxt "@info:status"
+msgid "The folder doesn't exist."
+msgstr "Jild mavjud emas."
+
+#: formcard/FormFolderDelegate.qml:256
+#, kde-format
+msgctxt "@info:status"
+msgid "The path isn't a valid folder."
+msgstr "Bu yöl töğri jild emas."
+
+#: formcard/FormFolderDelegate.qml:305
+#, kde-format
+msgctxt "@action:button"
+msgid "Select folder"
+msgstr "Jildni tanlaş"
+
+#: formcard/FormFolderDelegate.qml:312
+#, kde-format
+msgctxt "@info:placeholderwrapMode"
+msgid "No folder selected"
+msgstr "Heç qanday jild tanlanmagan"
+
+#: formcard/FormLinkDelegate.qml:62
+#, kde-format
+msgctxt "@action:inmnenu"
+msgid "Open Link"
+msgstr "Havolani oçiş"
+
+#: formcard/FormLinkDelegate.qml:68
+#, kde-format
+msgctxt "@action:inmnenu"
+msgid "Copy Link to Clipboard"
+msgstr "Havolani almaşiş buferiga nusxalaş"
+
+#: formcard/FormLinkDelegate.qml:74
+#, kde-format
+msgctxt "@info:status"
+msgid "Url copied to clipboard."
+msgstr "URL almaşiş buferiga nusxalandi."
+
+#: formcard/FormPasswordFieldDelegate.qml:321
+#: formcard/FormTextAreaDelegate.qml:188 formcard/FormTextFieldDelegate.qml:334
+#, kde-format
+msgctxt "@label %1 is current text length, %2 is maximum length of text field"
+msgid "%1/%2"
+msgstr "%1/%2"
+
+#: formcard/FormPasswordFieldDelegate.qml:419
+#: formcard/FormTextFieldDelegate.qml:441
+#, kde-format
+msgctxt "@action:button"
+msgid "Done"
+msgstr "Tayyor"
+
+#: formcard/private/AboutReleaseDialog.qml:16
+#, kde-format
+msgid "Release history"
+msgstr "Relizlar tarixi"
+
+#: onboarding/private/OnboardingOverlay.qml:202
+#, kde-format
+msgctxt "@action:button"
+msgid "Previous"
+msgstr "Oldingi"
+
+#: onboarding/private/OnboardingOverlay.qml:203
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Previous"
+msgstr "Oldingi"
+
+#: onboarding/private/OnboardingOverlay.qml:222
+#, kde-format
+msgctxt "@action:button"
+msgid "Next"
+msgstr "Keyingi"
+
+#: onboarding/private/OnboardingOverlay.qml:223
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Next"
+msgstr "Keyingi"
+
+#: onboarding/private/OnboardingOverlay.qml:238
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Cancel"
+msgstr "Bekor qiliş"
+
+#: settings/CategorizedSettings.qml:47 settings/ConfigurationView.qml:84
+#, kde-format
+msgctxt "@title:window"
+msgid "Settings"
+msgstr "Sozlamalar"
+
+#: settings/CategorizedSettings.qml:47
+#, kde-format
+msgctxt "@title:window"
+msgid "Settings — %1"
+msgstr "Sozlamalar — %1"
+
+#: settings/CategorizedSettings.qml:101
+#, kde-format
+msgctxt "@action:intoolbar"
+msgid "Go back"
+msgstr "Orqaga qaytiş"
+
+#: settings/private/ConfigMobilePage.qml:37
+#, kde-format
+msgctxt "@title"
+msgid "Settings"
+msgstr "Sozlamalar"
+
+#: settings/private/ConfigMobilePage.qml:85
+#: settings/private/ConfigWindow.qml:103
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Search…"
+msgstr "Qidiriş…"
+
+#: settings/private/ConfigMobilePage.qml:174
+#: settings/private/ConfigWindow.qml:168
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Searching…"
+msgstr "Qidirilmoqda…"
+
+#: settings/private/ConfigMobilePage.qml:175
+#: settings/private/ConfigWindow.qml:169
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "No matching settings"
+msgstr "Mos sozlamalar yöq"
+
+#: settings/private/SonnetConfigPage.qml:40
+#, kde-format
+msgctxt "@label:checkbox"
+msgid "Enable automatic spell checking"
+msgstr "Avtomatik imlo tekşiruvini yoqiş"
+
+#: settings/private/SonnetConfigPage.qml:49
+#, kde-format
+msgctxt "@label:checkbox"
+msgid "Ignore uppercase words"
+msgstr "Katta harfli sözlarga eʼtibor bermaslik"
+
+#: settings/private/SonnetConfigPage.qml:58
+#, kde-format
+msgctxt "@label:checkbox"
+msgid "Ignore hyphenated words"
+msgstr "Defisli sözlarga eʼtibor bermaslik"
+
+#: settings/private/SonnetConfigPage.qml:68
+#, kde-format
+msgctxt "@label:checkbox"
+msgid "Detect language automatically"
+msgstr "Tilni avtomatik aniqlaş"
+
+#: settings/private/SonnetConfigPage.qml:76
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Selected default language:"
+msgstr "Tanlangan standart til:"
+
+#: settings/private/SonnetConfigPage.qml:77
+#, kde-format
+msgctxt "No selected language"
+msgid "None"
+msgstr "Yöq"
+
+#: settings/private/SonnetConfigPage.qml:95
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Additional Spell Checking Languages"
+msgstr "Qöşimça imlo tekşiriş tillari"
+
+#: settings/private/SonnetConfigPage.qml:96
+#, kde-format
+msgid ""
+"%1 will provide spell checking and suggestions for the languages listed here "
+"when autodetection is enabled."
+msgstr ""
+"Avtomatik aniqlaş yoqilganda, %1 bu yerda körsatilgan tillar uçun imlo "
+"tekşiruvi va tavsiyalarni taqdim etadi."
+
+#: settings/private/SonnetConfigPage.qml:104
+#, kde-format
+msgctxt "@action:button"
+msgid "Open Personal Dictionary"
+msgstr "Şaxsiy luğatni oçiş"
+
+#: settings/private/SonnetConfigPage.qml:116
+#, kde-format
+msgctxt "@title:window"
+msgid "Spell checking languages"
+msgstr "Imlo tekşiriş tillari"
+
+#: settings/private/SonnetConfigPage.qml:128
+#, kde-format
+msgid "Default Language"
+msgstr "Standart til"
+
+#: settings/private/SonnetConfigPage.qml:140
+#, kde-format
+msgctxt "@title:window"
+msgid "Spell checking dictionary"
+msgstr "Imlo tekşiriş luğati"
+
+#: settings/private/SonnetConfigPage.qml:147
+#, kde-format
+msgctxt "Placeholder message"
+msgid "Add a new word to your personal dictionary…"
+msgstr "Şaxsiy luğatingizga yangi söz qöşiş…"
+
+#: settings/private/SonnetConfigPage.qml:150
+#, kde-format
+msgctxt "@action:button"
+msgid "Add Word"
+msgstr "Söz qöşiş"
+
+#: settings/private/SonnetConfigPage.qml:183
+#, kde-format
+msgctxt "@action:button"
+msgid "Delete word"
+msgstr "Sözni öçiriş"
+
+#: settings/ShortcutsConfigurationModule.qml:27
+#, kde-format
+msgctxt "@action:button"
+msgid "Keyboard Shortcuts"
+msgstr "Klaviatura tezkor tugmalari"
+
+#: settings/ShortcutsConfigurationModule.qml:32
+#, kde-format
+msgctxt "@info:search keyword"
+msgid "Hotkey"
+msgstr "Tezkor tugma"
+
+#: settings/ShortcutsConfigurationModule.qml:33
+#, kde-format
+msgctxt "@info:search keyword"
+msgid "Key binding"
+msgstr "Tugmalar birikmasi"
+
+#: settings/ShortcutsConfigurationModule.qml:34
+#, kde-format
+msgctxt "@info:search keyword"
+msgid "Accelerator"
+msgstr "Tezlatkiç"
+
+#: settings/SpellcheckingConfigurationModule.qml:16
+#, kde-format
+msgctxt "@action:button"
+msgid "Spell Checking"
+msgstr "Imlo tekşiruvi"
