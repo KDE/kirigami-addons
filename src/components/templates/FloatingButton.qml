@@ -48,4 +48,7 @@ T.RoundButton {
     display: T.AbstractButton.IconOnly
     spacing: 0
     hoverEnabled: !Kirigami.Settings.hasTransientTouchInput
+
+    // Don't let the items below be hovered, even when hoverEnabled is false
+    HoverHandler {}
 }

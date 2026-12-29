@@ -49,6 +49,9 @@ Item {
     /*! The shadow of the surface. */
     property alias shadow: surface.shadow
 
+    // Don't let the items below be hovered
+    HoverHandler {}
+
     Kirigami.ShadowedRectangle {
         id: surface
         anchors.fill: parent
