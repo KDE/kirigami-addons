@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kirigami-addons\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-24 00:57+0000\n"
-"PO-Revision-Date: 2026-12-10 09:05+0400\n"
+"PO-Revision-Date: 2026-12-31 08:50+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -787,7 +787,7 @@ msgstr "الملف غير موجود."
 #, kde-format
 msgctxt "@info:status"
 msgid "The path is a folder."
-msgstr ""
+msgstr "المسار هو مجلد."
 
 #: formcard/FormFileDelegate.qml:317
 #, kde-format
@@ -814,12 +814,10 @@ msgid "The folder doesn't exist."
 msgstr "المجلد غير موجود."
 
 #: formcard/FormFolderDelegate.qml:256
-#, fuzzy, kde-format
-#| msgctxt "@info:status"
-#| msgid "The path doesn't exist."
+#, kde-format
 msgctxt "@info:status"
 msgid "The path isn't a valid folder."
-msgstr "المسار غير موجود."
+msgstr "المسار ليس مجلدًا صالحًا."
 
 #: formcard/FormFolderDelegate.qml:305
 #, kde-format
