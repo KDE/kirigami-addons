@@ -35,7 +35,7 @@ Templates.FloatingToolBar {
     Kirigami.Theme.inherit: false
     Kirigami.Theme.colorSet: Kirigami.Theme.Window
 
-    padding: contentItem instanceof Templates.RadioSelector ? Kirigami.Units.smallSpacing : 0
+    padding: Kirigami.Units.smallSpacing
 
     background: Kirigami.ShadowedRectangle {
         color: Kirigami.Theme.backgroundColor
