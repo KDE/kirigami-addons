@@ -18,6 +18,7 @@ class KirigamiActionCollection;
 class ActionData;
 class ActionContext;
 class IconGroupPrivate;
+class PrimaryActionBridge;
 
 /*!
  * \qmltype ActionGroup
@@ -366,12 +367,15 @@ private:
     void addContext(ActionContext *context);
     void clearContextList();
     void syncAction();
+    void syncPrimaryBridge();
+    void triggerFromPrimaryAction();
     QString m_name;
     QVariant m_defaultShortcut;
     IconGroup *m_icon;
     QActionGroup *m_actionGroup = nullptr;
     QList<QPointer<QObject>> m_actionInstances;
     QPointer<QObject> m_primaryAction;
+    PrimaryActionBridge *const m_primaryBridge;
     QList<QPointer<ActionContext>> m_contexts;
     QList<QMetaObject::Connection> m_contextConnections;
     QVariant m_defaultAlternateShortcut;

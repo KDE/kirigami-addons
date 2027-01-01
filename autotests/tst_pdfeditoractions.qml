@@ -15,6 +15,7 @@ Item {
     property bool hasDocument: false
     property bool documentModified: false
     property int openTriggeredCount: 0
+    property int sidebarTriggeredCount: 0
 
     KirigamiActions.Application {
         id: application
@@ -43,6 +44,13 @@ Item {
     }
 
     Kirigami.Action {
+        id: sidebarAction
+        checkable: true
+        checked: true
+        onTriggered: root.sidebarTriggeredCount++
+    }
+
+    Kirigami.Action {
         id: saveAction
     }
 
@@ -63,9 +71,19 @@ Item {
         name: "pdfeditor"
 
         KirigamiActions.ActionData {
+            id: openData
             name: "open_pdf"
+            text: "Open"
+            icon.name: "document-open"
+            defaultShortcut: "Ctrl+O"
             action: openAction
             contexts: editorContext
+        }
+
+        KirigamiActions.ActionData {
+            id: sidebarData
+            name: "show_sidebar"
+            action: sidebarAction
         }
 
         KirigamiActions.ActionData {
@@ -99,6 +117,12 @@ Item {
         KirigamiActions.ActionCollection.action: "open_pdf"
     }
 
+    SignalSpy {
+        id: triggeredSpy
+        target: openData
+        signalName: "triggered"
+    }
+
     TestCase {
         name: "PdfEditorActionsTest"
 
@@ -107,6 +131,7 @@ Item {
             root.hasDocument = false;
             root.documentModified = false;
             root.openTriggeredCount = 0;
+            root.sidebarTriggeredCount = 0;
         }
 
         function test_noDocument() {
@@ -158,6 +183,44 @@ Item {
             tryCompare(mergePdfsAction, "visible", false);
             tryCompare(editMetadataAction, "enabled", false);
             tryCompare(editMetadataAction, "visible", false);
+        }
+
+        function test_primaryActionTriggersOnce() {
+            triggeredSpy.clear();
+            openAction.trigger();
+            compare(root.openTriggeredCount, 1);
+            compare(triggeredSpy.count, 1);
+            openAction.trigger();
+            compare(root.openTriggeredCount, 2);
+            compare(triggeredSpy.count, 2);
+        }
+
+        function test_actionDataTriggersPrimaryActionOnce() {
+            openData.trigger();
+            compare(root.openTriggeredCount, 1);
+            openAction.trigger();
+            compare(root.openTriggeredCount, 2);
+        }
+
+        function test_checkableActionTogglesOnce() {
+            const checked = sidebarAction.checked;
+            sidebarAction.trigger();
+            compare(sidebarAction.checked, !checked);
+            sidebarData.trigger();
+            compare(sidebarAction.checked, checked);
+            compare(root.sidebarTriggeredCount, 2);
+        }
+
+        function test_primaryActionProperties() {
+            compare(openAction.text, "Open");
+            compare(openAction.icon.name, "document-open");
+            compare(openAction.shortcut, "Ctrl+O");
+            openData.text = "Open File";
+            compare(openAction.text, "Open File");
+            openData.icon.name = "folder-open";
+            compare(openAction.icon.name, "folder-open");
+            openData.text = "Open";
+            openData.icon.name = "document-open";
         }
 
         function test_attachedActionTriggersPrimaryAction() {

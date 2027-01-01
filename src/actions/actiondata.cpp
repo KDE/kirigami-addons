@@ -158,10 +158,38 @@ void IconGroup::setCache(bool cache)
     Q_EMIT cacheChanged();
 }
 
+/*
+ * The fromQAction of the primary action.
+ *
+ * It mirrors the ActionData, but lets it know that the trigger comes from the
+ * primary action, which then must not be triggered again.
+ */
+class PrimaryActionBridge : public QAction
+{
+    Q_OBJECT
+    Q_PROPERTY(IconGroup *icon READ icon CONSTANT)
+public:
+    explicit PrimaryActionBridge(ActionData *parent)
+        : QAction(parent)
+        , m_actionData(parent)
+    {
+    }
+
+    IconGroup *icon() const
+    {
+        return m_actionData->icon();
+    }
+
+private:
+    ActionData *const m_actionData;
+};
+
 ActionData::ActionData(QObject *parent)
     : QAction(parent)
     , m_icon(new IconGroup(this))
+    , m_primaryBridge(new PrimaryActionBridge(this))
 {
+    connect(m_primaryBridge, &QAction::triggered, this, &ActionData::triggerFromPrimaryAction);
     connect(this, &QAction::changed, this, [this]() {
         if (m_icon->name().isEmpty() && !QAction::icon().name().isEmpty()) {
             m_icon->setName(QAction::icon().name());
@@ -251,11 +279,16 @@ void ActionData::setAction(QObject *action)
     if (m_primaryAction) {
         m_actionInstances.removeAll(m_primaryAction);
         disconnect(m_primaryAction, nullptr, this, nullptr);
+        QQmlProperty fromQAction(m_primaryAction, QStringLiteral("fromQAction"));
+        if (fromQAction.isValid() && fromQAction.isWritable()) {
+            fromQAction.write(QVariant::fromValue<QObject *>(this));
+        }
     }
 
     m_primaryAction = action;
     if (action) {
         addActionInstance(action);
+        syncAction(); // It might already have been an instance
     }
     updateContextState();
     Q_EMIT actionChanged();
@@ -424,6 +457,28 @@ void ActionData::updateContextState()
     syncAction();
 }
 
+void ActionData::triggerFromPrimaryAction()
+{
+    if (m_forwardingTrigger) {
+        return;
+    }
+    m_forwardingTrigger = true;
+    trigger();
+    m_forwardingTrigger = false;
+    syncPrimaryBridge();
+}
+
+void ActionData::syncPrimaryBridge()
+{
+    m_primaryBridge->setText(text());
+    m_primaryBridge->setToolTip(toolTip());
+    m_primaryBridge->setShortcuts(shortcuts());
+    m_primaryBridge->setCheckable(isCheckable());
+    m_primaryBridge->setChecked(isChecked());
+    m_primaryBridge->setEnabled(isEnabled());
+    m_primaryBridge->setVisible(isVisible());
+}
+
 void ActionData::forwardTriggered()
 {
     if (sender() == m_primaryAction || !m_primaryAction) {
@@ -447,6 +502,8 @@ void ActionData::syncAction()
         return;
     }
 
+    syncPrimaryBridge();
+
     for (const auto &action : std::as_const(m_actionInstances)) {
         const auto syncProperty = [action](const char *name, const QVariant &value) {
             QQmlProperty property(action, QString::fromLatin1(name));
@@ -457,7 +514,7 @@ void ActionData::syncAction()
 
         QQmlProperty fromQAction(action, QStringLiteral("fromQAction"));
         if (fromQAction.isValid() && fromQAction.isWritable()) {
-            fromQAction.write(QVariant::fromValue(this));
+            fromQAction.write(QVariant::fromValue<QObject *>(action == m_primaryAction ? static_cast<QAction *>(m_primaryBridge) : this));
             continue;
         }
 
@@ -521,3 +578,5 @@ void ActionData::componentComplete()
 }
 
 #include "moc_actiondata.cpp"
+
+#include "actiondata.moc"
